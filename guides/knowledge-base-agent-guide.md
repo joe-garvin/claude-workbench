@@ -2,9 +2,11 @@
 
 A general-purpose guide derived from building the LLM Impacts research agent — documenting the full process from concept through implementation, including refinements discovered during actual use. Intended as a replicable template for knowledge bases on other subjects.
 
+Updated December 2026. After months of autonomous runs, the agent had plenty of sources and few checks on what it said about them. Phase 6 covers the checks added since then, and Phase 7 covers the failures that led to them.
+
 ---
 
-## What this system is
+## Overview
 
 A Claude Code agent that autonomously researches a defined topic, evaluates sources against a calibrated taste profile, ingests keepers into a structured Obsidian vault, synthesizes findings across a compounding wiki, and reports to you on a defined cadence. The key property is that it compounds — each new source doesn't just add a page, it updates existing concept pages, adds cross-references, and strengthens the connective tissue of the knowledge base over time.
 
@@ -12,11 +14,11 @@ This is not a feed reader or a clipping tool. The difference is synthesis. A fee
 
 ---
 
-## Phase 1: scoping the agent
+## Phase 1: Scope
 
 Before writing any configuration, you need to define three things clearly. Rushing this step produces a CLAUDE.md that's either too vague to be useful or too narrow to catch what matters.
 
-### Define the topic and its edges
+### Topic and edges
 
 Write a plain-language statement of what the agent should track. Then list the sub-strands explicitly — every angle or dimension of the topic you care about. Be honest about whether you want a wide or narrow net at this stage. Wide nets are better for early-stage research where you're still learning the shape of a field; narrow nets are better when you already know exactly what you're looking for.
 
@@ -28,7 +30,7 @@ Useful questions to ask yourself:
 - Is there a particular tension or question driving my interest, or is this more general accumulation?
 - Am I building toward a specific output (a report, a writing project, a position) or building ongoing situational awareness?
 
-### Define your source quality bar
+### Source quality bar
 
 Think in terms of: what makes a source worth reading vs. worth skipping? This is your taste profile. It should be specific enough that the agent could explain why it included or excluded a given piece.
 
@@ -40,7 +42,7 @@ Useful dimensions to define:
 
 Also define explicit reject criteria. Naming what you don't want is as useful as naming what you do.
 
-### Define source types and outlets
+### Source types and outlets
 
 Build a tiered list: what types of sources take priority, and within each type, which specific outlets or databases. Be specific. "Good journalism" is not actionable; "New Yorker, Atlantic, 404 Media, Nieman Lab" is.
 
@@ -54,7 +56,7 @@ The outlet list will grow through use. Start with what you know and expand as th
 
 ---
 
-## Phase 2: calibrating scope through examples
+## Phase 2: Example sources
 
 If you already have sources you've found relevant, share them before writing the CLAUDE.md. This is the fastest way to calibrate the agent's taste profile — more precise than describing preferences in the abstract.
 
@@ -66,16 +68,17 @@ Existing sources you share for calibration should go into a pre-seeded exclusion
 
 ---
 
-## Phase 3: designing the vault structure
+## Phase 3: Vault structure
 
 The Karpathy pattern is the right foundation for most knowledge bases of this type:
 
 ```
 [vault name]\
-  raw\              ← immutable source clippings; never modified after ingest
+  raw\              ← full source text; never modified after ingest
   wiki\
     index.md        ← catalog of all wiki pages with one-line summaries
     log.md          ← append-only chronological record of all operations
+    claims.md       ← what the wiki believes, how confidently, and why (Phase 6)
     concepts\       ← thematic articles, one per major concept or strand
     sources\        ← one summary page per ingested source
     entities\       ← people, outlets, institutions, orgs worth tracking
@@ -86,11 +89,13 @@ The Karpathy pattern is the right foundation for most knowledge bases of this ty
 
 Key principles behind this structure:
 
-**`raw\` is immutable.** Everything the agent clips goes here and is never modified. This is your source of truth if something gets corrupted or misrepresented downstream.
+**`raw\` is immutable.** Everything the agent clips goes here and is never modified. It can settle a dispute about what a source said only if it holds the source's own text. A title, a link, and a two-line gloss can't settle anything. See "Thin captures" in Phase 7.
 
 **`wiki\` is the agent's domain.** The human rarely edits wiki files directly. The agent owns them, maintains them, and keeps them consistent.
 
 **`index.md` and `log.md` are the backbone.** Index is how both you and the agent navigate the wiki. Log is the audit trail — greppable, append-only, never edited. If something went wrong, the log tells you when and what.
+
+**`claims.md` holds the positions.** Concept pages carry the detail. The claims ledger states what the wiki currently believes, in one place, with a confidence level on each claim.
 
 **Concepts compound.** The most important structural property: when a new source touches an existing concept, the concept page gets updated. Don't let concept pages go stale. This is what makes the wiki a knowledge base rather than a pile of summaries.
 
@@ -98,7 +103,7 @@ Key principles behind this structure:
 
 ---
 
-## Phase 4: writing the CLAUDE.md
+## Phase 4: CLAUDE.md
 
 This is the agent's single source of truth. Every time it runs, it reads this file. It should contain everything the agent needs to operate independently — research mandate, taste profile, vault structure, all workflows, conventions, and operating principles.
 
@@ -122,7 +127,7 @@ This is the agent's single source of truth. Every time it runs, it reads this fi
 
 **Human context** — why this research matters, what it's for, what tensions or stakes are involved. This is optional but useful: it gives the agent enough grounding to make better judgment calls about borderline sources.
 
-### Workflows to include (adapt as needed)
+### Workflows
 
 **Primary research workflow** — the main recurring operation: search, evaluate, ingest, write digest, notify. Break each step into explicit sub-steps.
 
@@ -132,17 +137,31 @@ This is the agent's single source of truth. Every time it runs, it reads this fi
 
 **Query workflow** — how the agent responds when you ask it questions against the wiki. Should include: reading index first, drilling into relevant pages, synthesizing with citations, offering to file substantive answers as synthesis pages.
 
-**Lint workflow** — periodic maintenance: orphan pages, concept pages that need splitting, contradictions, data gaps, missing cross-references. Run monthly or on demand.
+**Lint workflow** — periodic maintenance: orphan pages, concept pages that need splitting, contradictions, data gaps, missing cross-references. Run monthly or on demand. Lint compares pages with other pages, so it can't catch a page that misreports its source.
+
+**Contrary-evidence search** — a required step in every research run. The agent picks one claim and looks for evidence against it. See Phase 6.
+
+**Source audit** — a monthly check of the most-cited sources against their original text. See Phase 6.
+
+**Decline log** — one line for every source the agent turns down, with the reason. See Phase 6.
 
 ### PDF handling
 
 If your knowledge base will include PDFs in `raw\`, document the reading method explicitly in the CLAUDE.md. Don't assume the agent will figure it out.
 
-In the LLM Impacts implementation, the native file-reading approach failed because `pdftoppm` (from poppler) wasn't installed. The PDF MCP tool (`mcp__PDF_Tools_-_View__Fill__Merge__Split__Manage_Pages__Extract__read_pdf_content`) was already configured and worked reliably. The lesson: test your PDF reading method early and document the working approach in CLAUDE.md before you have a backlog of unread PDFs.
+The LLM Impacts agent now uses `pdftotext`, part of the free poppler package:
+
+```bash
+pdftotext -layout input.pdf output.txt
+```
+
+It then searches the extracted text for the specific thing it needs, such as the sample size or a results table, which is faster than reading a long paper page by page.
+
+Retest these notes when the setup changes. An earlier version of this agent's CLAUDE.md said poppler wasn't installed and named a PDF tool that later disappeared. Runs kept treating PDFs as unreadable when they could have been read.
 
 ---
 
-## Phase 5: implementation
+## Phase 5: Implementation
 
 ### Directory and vault setup
 
@@ -150,7 +169,7 @@ In the LLM Impacts implementation, the native file-reading approach failed becau
 2. Place CLAUDE.md in the project root
 3. Create a new Obsidian vault at your chosen path (e.g. `C:\Obsidian\[Vault Name]\`)
 4. Manually create the folder structure inside the vault
-5. Create stub `wiki\index.md` and `wiki\log.md` with minimal placeholder content — the agent needs these files to exist before it can update them
+5. Create stub `wiki\index.md`, `wiki\log.md`, and `wiki\claims.md` with minimal placeholder content — the agent needs these files to exist before it can update them
 
 Stub `index.md`:
 ```markdown
@@ -165,6 +184,14 @@ Last updated: —
 ## Entities
 
 ## Synthesis
+```
+
+Stub `claims.md`:
+```markdown
+# Claims ledger
+
+| ID | Claim | Confidence | Last tested |
+|---|---|---|---|
 ```
 
 Stub `log.md`:
@@ -183,7 +210,7 @@ First message to send:
 
 Read the response. Clarify anything that looks wrong before proceeding.
 
-### Seeding with existing sources
+### Seed sources
 
 If you have relevant sources already collected, ask the agent to ingest them as founding wiki content in the first session:
 > Before running any new research, I want to seed the wiki with sources I've already collected. They live at [path]. Please read all the notes in that folder, ingest each one as a seed source, create initial concept pages based on what you find, and update index.md and log.md as you go. These should not appear as new finds in future digests — treat them as the wiki's founding collection.
@@ -212,7 +239,96 @@ For notifications without Telegram: a Windows toast notification via PowerShell 
 
 ---
 
-## Phase 6: refinements discovered in practice
+## Phase 6: Evidence checks
+
+An agent that reads, summarizes, and links for months will build a confident-looking wiki whether or not its statements are right. These four checks make the wiki test itself. Write each one into CLAUDE.md as a required step with a place to record the result. A general principle such as "be balanced" gives the agent nothing to do.
+
+### Claims ledger
+
+Keep one page, `wiki\claims.md`, that lists every claim the wiki makes. Each entry has:
+
+- the claim in one plain sentence that a reader outside the field would understand
+- the scope, meaning the people, tasks, and time spans it covers
+- a confidence level
+- the evidence for it and the evidence against it, linked to source pages
+- what would change it, meaning the study or data that would raise or lower the confidence
+- the date it was last tested, and what happened
+
+Define the confidence levels on the page so they mean the same thing in every run:
+
+| Level | Meaning |
+|---|---|
+| Strong | Several independent, well-designed studies agree, and the claim has survived at least one search for contrary evidence. |
+| Moderate | Good evidence points one way, with known limits on scope or design. |
+| Weak | The evidence is suggestive only: small samples, a single study, or correlation. |
+| Contested | There is good evidence on both sides. |
+| Untested | The claim is a reasonable inference, and no direct test has been found. |
+
+An invented example:
+
+```markdown
+### C4. Reading on a screen before bed delays sleep
+
+- **Scope:** Adults, phones and tablets, the hour before bed. Not shown for children.
+- **Confidence:** Moderate
+- **Evidence for:** [[source page]], [[source page]]
+- **Evidence against:** [[source page]] (no effect once brightness was controlled)
+- **What would change it:** A home study that varies brightness and content separately.
+- **Last tested:** 2026-03-02. Survived. Scope narrowed to bright screens.
+```
+
+Four rules keep the ledger useful:
+
+- Every new source updates at least one claim, or its page says why it bears on none.
+- Confidence moves only when evidence moves it, and each move is dated with the source that caused it.
+- A claim that has never been tested can't be rated Strong.
+- The plain sentence never says more than the evidence under it.
+
+"What would change it" also gives the agent something specific to search for.
+
+### Contrary-evidence search
+
+In every research run, the agent picks one claim from the ledger, starting with those tested longest ago, and searches for evidence against it. Without this step, contrary evidence arrives only by luck. Quality criteria such as originality and credibility don't help, because none of them asks which way a source points.
+
+Ordinary topic searches rarely surface null results, so give the agent different patterns:
+
+- `[claim] null result OR "failed to replicate" OR "no significant difference"`
+- `[measure] validity OR confound OR "measurement artifact"`
+- `"we find no evidence" [topic]`
+- registered reports and preregistration archives, where null results are more likely to be published
+
+Look at the outlet list too. If every outlet on it would find the same conclusion newsworthy, the list has partly decided the answer. Add a few credible outlets whose readers would welcome the opposite finding, hold them to the same quality bar, and check some of them in every run.
+
+Record the result even when the search finds nothing. In practice, claims have more often survived with a narrower scope than changed confidence level. A narrower claim is a useful result, because it says where the evidence stops.
+
+### Source audits
+
+Once a month, the agent checks its most-cited sources against their original text. Citation count decides what gets checked, because each new mention of a source is another chance to get it wrong (see "Compounding errors" in Phase 7).
+
+1. Count how often each source is cited across the concept pages, synthesis pages, and claims ledger.
+2. Take the ten or so most-cited sources that haven't been checked in the past two months.
+3. Read the original's abstract, design, sample, and results.
+4. Read every paragraph in the wiki that cites it. Check the sample size, whether the study was an experiment or observational, when outcomes were measured, which group showed the effect, and every direct quote.
+5. Correct errors in place with a dated note. If a correction affects a claim, update the ledger as well.
+6. Log each error's direction: toward the wiki's own argument, against it, or neutral.
+
+The direction count is the most useful number the audit produces. Random mistakes would fall on both sides. If most errors favor what the wiki already argues, the agent is bending its sources.
+
+A short script saves time here. It can list every paragraph that cites a source and flag any number that doesn't appear in the source's text. A flagged number may only be rounded, so the agent still has to read the paragraph.
+
+### Decline log
+
+For every source it evaluates and turns down, the agent records the title, the outlet, and the reason in one line. Discarding rejects silently keeps the log short, but it erases the only record of whether the selection was fair.
+
+- The agent can't accept a source because it fits what the wiki already says, or decline one because it doesn't. It judges evidence quality and originality only.
+- Each source gets its own reason, with no blanket reason for a batch. A batch that hasn't been read closely enough for that stays unsorted.
+- If a weak source is kept because it's suggestive, its page says so and confirms that an equally weak source pointing the other way would also have been kept.
+
+The log also makes a fairness check possible: compare the direction of what was kept with the direction of what was declined. Compare only sources found the same way, since a keyword feed and a list of magazines produce different mixes to begin with. Read a sample by hand before trusting any percentage.
+
+---
+
+## Phase 7: Lessons from use
 
 These are issues that emerged during actual use of the LLM Impacts agent and required CLAUDE.md updates. Worth anticipating for new knowledge bases.
 
@@ -238,15 +354,33 @@ The LLM Impacts rotation expanded from ~8 outlets to ~17 across journalism, news
 
 **General lesson:** start with what you know, then grow the rotation as the agent surfaces new sources worth adding. Build the table structure early so expansion is easy.
 
-### Manual ingest gap
+### Manual ingest
 
 The initial CLAUDE.md had no instruction for handling files manually dropped into `raw\`. Without this, files the human added between runs would sit unprocessed indefinitely.
 
 **Fix:** add a manual ingest workflow that runs at the start of every weekly run, before new research begins. The agent scans `raw\` for files without a corresponding `wiki\sources\` page and ingests them first. Also add on-demand triggering: if the human says "check raw for unprocessed files," run immediately.
 
+### Thin captures
+
+The CLAUDE.md called `raw\` the source of truth, and nobody checked what was in it. An audit found that much of the folder held no source text. Some files were a title, a link, and a line or two. Others were summaries the agent had written itself, so checking a wiki page against one meant comparing the agent with the agent. Several of the most-cited sources were among the thinnest files.
+
+**Fix:** define what counts as a capture. The file must hold the full text or, at minimum, the complete abstract plus the methods and results that any claim will rest on. If the full text isn't available, the source page says it was built from an abstract, and the source goes on a list of items to obtain, with a note of what's needed from it.
+
+**General lesson:** check file contents as well as file counts. A folder with one file per source can look complete and verify almost nothing. Captures are cheap at ingest and slow to repair later.
+
+### Compounding errors
+
+Errors grew each time a source was described again. A source cited once is summarized once. A source cited on seven pages is summarized seven times, often from the previous summary instead of the original. Each version was a little shorter and a little closer to the argument of the page it sat on. Caveats dropped out. In the worst cases, a synthesis page reported a result the study had never measured, while the source page was still correct.
+
+Lint passes missed this because they compare pages with each other. A random sample found nothing either. Most of its pages had no source text to check against, and the errors sat in the few sources the wiki leaned on hardest.
+
+**Fix:** audit by citation count, as described in Phase 6. Treat any finding that appears on a synthesis page but not on its source page as an error until it's checked. When a concept page changes, review the synthesis pages that draw on it in the same session.
+
+**General lesson:** write each new description from the original source, never from an earlier description of it.
+
 ---
 
-## Adaptations for different knowledge base types
+## Adaptations
 
 The LLM Impacts agent runs weekly, autonomously, with broad scope and recurring research. Other knowledge bases may need different configurations:
 
@@ -262,7 +396,7 @@ The LLM Impacts agent runs weekly, autonomously, with broad scope and recurring 
 
 ---
 
-## The interview process
+## Setup interview
 
 One of the most useful parts of building the LLM Impacts agent was the structured interview before writing any configuration. Rather than starting from the CLAUDE.md directly, a series of questions established: topic scope, source quality bar, outlet list, research cadence, knowledge base structure, supervision preferences, and system architecture. Only after all of these were settled was the CLAUDE.md written.
 
@@ -282,7 +416,7 @@ Core questions to answer before writing CLAUDE.md:
 
 ---
 
-## Files to create
+## Starter files
 
 For any new knowledge base agent, the minimum set of files:
 
@@ -290,7 +424,8 @@ For any new knowledge base agent, the minimum set of files:
 |------|----------|---------|
 | `CLAUDE.md` | Project root | Agent configuration; read on every run |
 | `wiki\index.md` | Vault | Navigation catalog; updated on every ingest |
-| `wiki\log.md` | Vault | Append-only audit trail |
+| `wiki\log.md` | Vault | Append-only audit trail, including declined sources |
+| `wiki\claims.md` | Vault | Claims ledger; updated on every ingest |
 | `weekly-run.bat` | Project root | Batch file for Task Scheduler (if automating) |
 
 Everything else — concept pages, source pages, entity pages, synthesis notes, weekly digests — is written and maintained by the agent.
