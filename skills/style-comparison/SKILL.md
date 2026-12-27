@@ -5,7 +5,7 @@ description: Compare a Claude-generated first draft against a finished working d
 
 # Style comparison — writing principles extractor
 
-Compares a Claude-generated first draft against a finished working draft to extract personal writing style principles. Logs findings to `resources/voice-dna/style-principles-log.md` and rebuilds `resources/voice-dna/style-principles-synthesized.md` in Joe's private notes repo on GitHub.
+Compares a Claude-generated first draft against a finished working draft to extract personal writing style principles. Logs findings to `style-principles-log.md` and rebuilds `style-principles-synthesized.md`, both in Joe's private notes repo on GitHub. Set the repo and folder under File locations to your own.
 
 ## Inputs
 
@@ -66,7 +66,7 @@ Aim for 4–8 principles per session. Don't manufacture principles if the diff i
 
 ### Step 5 — Append to log
 
-Read the current `resources/voice-dna/style-principles-log.md` from GitHub. Append a new dated entry at the bottom using this format:
+Read the current `style-principles-log.md` from GitHub. Append a new dated entry at the bottom using this format:
 
 ```
 ## YYYY-MM-DD — [Project type and brief description]
@@ -88,7 +88,7 @@ Push the updated file to GitHub.
 
 ### Step 6 — Rebuild synthesized file
 
-Read the full log. Rebuild `resources/voice-dna/style-principles-synthesized.md` from scratch, incorporating all sessions:
+Read the full log. Rebuild `style-principles-synthesized.md` from scratch, incorporating all sessions:
 
 - Consolidate duplicate or overlapping principles across sessions into single entries
 - Note when a principle has appeared across multiple sessions (it's more reliable)
@@ -108,9 +108,9 @@ Keep it brief.
 
 ## File locations
 
-- Log: `resources/voice-dna/style-principles-log.md`
-- Synthesized: `resources/voice-dna/style-principles-synthesized.md`
-- Repo: your private notes repo, branch `main`
+- Log: `[folder]/style-principles-log.md`
+- Synthesized: `[folder]/style-principles-synthesized.md`
+- Repo: `your-notes-repo` (keep it private), branch `main`
 
 ## Notes
 
