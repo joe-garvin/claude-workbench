@@ -15,6 +15,8 @@ I'm Joe Garvin, a writer and content strategist. My work is at [joegarvin.com](h
 - [Using one Claude project to design the interface for another](https://gist.github.com/joe-garvin/7a31c38ab2da98aa7608a1a3da3e670b). How one Claude Code project made a music app's interface for another, with a shared notes folder, image-model mockups and code.
 - [Teaching Claude your music production taste](https://gist.github.com/joe-garvin/5439cc92d8977604f8b21be5563035e6). How to read your own projects, rate your tracks, measure them against reference records, and write a recipe Claude follows when it builds.
 - [Building a searchable index of your samples](https://gist.github.com/joe-garvin/1a6f16f9fb141ace05ba232238532130). How Claude Code can measure and tag a large sample library and build a local page for searching it in plain words.
+- [Seeding a Pinterest account from your taste notes](https://gist.github.com/joe-garvin/a00c8e409bc2e8893d79198e7947eb00). How Claude Code filled a new Pinterest account from written notes about what I like, and how sorting pins into Yes and No improves the boards.
+- [Searchable archive from recorded talks](https://gist.github.com/joe-garvin/3fe2709eed6604038321168ea285f9f6). How to turn a pile of recorded talks into a plain-text archive you can search, with transcripts, summaries and readable versions.
 
 The AI writing guide leans on other people's work, credited in the guide. One skill I use every day and didn't write is Conor Bronsdon's [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing).
 

@@ -8,7 +8,7 @@ A tiered reference for flagging and replacing AI vocabulary. Drawn primarily fro
 
 Words are organized into three tiers based on how reliably they signal AI-generated text. The tiered system — adapted from brandonwise/humanizer's vocabulary research — reduces false positives on words that are fine in isolation but suspicious in clusters.
 
-**Tier 1 — Always flag.** These words appear 5–20x more often in AI text than human text. Replace on sight, in any context.
+**Tier 1 — Always flag.** These words are common in AI text and easy to replace. Replace on sight, in any context.
 
 **Tier 2 — Flag in clusters.** Individually acceptable. When two or more appear in the same paragraph, the paragraph likely needs a rewrite.
 
@@ -287,17 +287,17 @@ Listed in order from most to least common, for recognition reference:
 
 ## Per-model vocabulary signatures
 
-From the February 2025 arxiv study achieving 97.1% classification accuracy:
+The ten most telling words and phrases for each model, from [a 2025 study](https://arxiv.org/abs/2502.12150) (Figures 4 and 14). The first five models were tested together, with 97.1% accuracy in telling them apart; the last four were a separate test. These are 2024 and early 2025 versions, and newer ones may differ.
 
-**ChatGPT:** certainly, such as, overall, below is, sure!, typically, various, in-depth  
-**Claude:** according to the text, based on, here is a summary, while, both, the text  
-**Grok:** remember, might, but also, helps in, which, where  
-**Gemini:** below, example, for instance, in summary, certainly! below  
-**DeepSeek:** crucial, key improvements, here's a breakdown, essentially, etc., at the same time  
-**Llama:** including, such as, the following, explanation the  
-**Gemma:** let me, know if, remember, below is, specific, detailed  
-**Qwen:** certainly, in summary, title, comprehensive, based, example use  
-**Mistral:** creating, absolutely, subject, yes, try, build, test  
+**ChatGPT:** such, such as, enhance, involves, certainly, overall, sure, utilize, various, typically  
+**Claude:** here, according to, according, the text, while, based on, here's a summary, appears to, both, when  
+**Grok:** which, where, not, here, here is, remember, might, but also, not only, helps in  
+**Gemini:** crucial, other, even, here's a breakdown, key improvements, doesn't, within, essentially, also, etc.  
+**DeepSeek:** below is, in summary, for example, below, certainly, summary, may, certainly! below, know if, example  
+**Llama:** including, the following, example use, such as, use case, which, explanation the, that, 2020, summary  
+**Gemma:** essentially, know if, me know, let me, here's a breakdown, breakdown, states that, specific, remember, states  
+**Qwen:** certainly, below is, certainly! here, certainly! below, enhance, detailed, these, can, broader, certainly! the  
+**Mistral:** title, absolutely, as, also, help, title comprehensive, for, an, however, during  
 
 ---
 
