@@ -11,8 +11,8 @@ This skill saves a summary of the current conversation (and any key outputs) to 
 
 The repo uses a PARA-inspired folder structure. Place files in the most appropriate folder:
 
-- `projects/` — Active work with a defined outcome (client deliverables, team workflows, specific builds)
-- `areas/` — Ongoing responsibilities without a fixed end (a volunteer role, personal systems, team operations)
+- `projects/` — Active work with a defined outcome (personal projects, specific builds)
+- `areas/` — Ongoing responsibilities without a fixed end (a volunteer role, personal systems)
 - `resources/` — Reference material, research, how-tos, tool notes, coffee guides, etc.
 - `archive/` — Completed or inactive things worth keeping
 
@@ -20,10 +20,12 @@ The repo uses a PARA-inspired folder structure. Place files in the most appropri
 
 ### 1. Decide where the file goes
 Read the conversation and pick the best PARA folder. When in doubt:
-- Client work or a specific deliverable → `projects/`
+- A personal project with a defined outcome → `projects/`
 - Recurring practice or responsibility → `areas/`
 - Reference, research, or tool knowledge → `resources/`
 - Something finished or no longer active → `archive/`
+
+Don't save client or employer work here. That covers client files, employer documents, and notes about clients or colleagues. If the conversation contains any, leave it out, tell Joe, and suggest he save it in his work storage.
 
 ### 2. Generate a descriptive filename
 - Lowercase, words separated by hyphens
@@ -31,7 +33,6 @@ Read the conversation and pick the best PARA folder. When in doubt:
 - Be specific enough that the filename is meaningful on its own later
 - Format: `YYYY-MM-DD-descriptive-title.md`
 - Examples:
-  - `2026-03-15-client-infographic-brief.md`
   - `2026-03-15-obsidian-mobile-capture-workflow.md`
   - `2026-03-15-baratza-virtuoso-grind-settings.md`
 
