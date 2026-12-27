@@ -165,32 +165,32 @@ Understanding detectors matters for two reasons: knowing what signals trigger th
 
 ### GPTZero
 **URL:** https://gptzero.me  
-**Method:** Five-layer detection model measuring perplexity, burstiness, and structural patterns. Has additional shields against paraphrasing bypass. Industry standard for educational contexts.  
-**Reported accuracy:** 99.3% overall, 0.24% false positive rate (company claim). Independent testing: ~90%.
+**Method:** Trained classifier. Widely used in education.  
+**Reported accuracy:** 99.9% overall, under 0.03% false positive rate (company claim). Independent testing: 87% in a [2024 study](https://doi.org/10.3389/feduc.2024.1374889); missed all 40 fully AI-written papers in a [2026 study](https://doi.org/10.1007/s40979-026-00226-w).
 
 ### Originality.AI
 **URL:** https://originality.ai  
 **Method:** Supervised learning with modified BERT and Roberta models. Strong on blog and web content.  
-**Reported accuracy:** 99% (company claim). Independent testing: ~76% overall.
+**Reported accuracy:** 99% (company claim). Independent testing: 98% in a [2023 study](https://doi.org/10.1515/opis-2022-0158), 91% in a [2024 study](https://doi.org/10.3389/feduc.2024.1374889).
 
 ### Winston AI
 **URL:** https://gowinston.ai  
-**Reported accuracy:** 99.98% (company claim). Real-world ~90%.
+**Reported accuracy:** 99.98% (company claim). Independent testing: 80%, with 46% of human texts flagged as AI ([2024 study](https://doi.org/10.3389/feduc.2024.1374889)).
 
 ### Copyleaks
 **URL:** https://copyleaks.com  
-**Strength:** Multilingual support (30+ languages). Trained on scholarly papers; strong on academic content, potentially less accurate on blog posts and creative writing.
+**Strength:** Multilingual support (30+ languages). Trained on scholarly papers; strong on academic content, potentially less accurate on blog posts and creative writing. Independent testing: 100% in a [2023 study](https://doi.org/10.1515/opis-2022-0158); missed all 40 fully AI-written papers in a [2026 study](https://doi.org/10.1007/s40979-026-00226-w).
 
 ### Turnitin
-**Strength:** Academic standard. Trains on scholarly papers. High accuracy for essays and research papers; less calibrated to marketing/creative content.
+**Strength:** Academic standard. Trains on scholarly papers. Less calibrated to marketing/creative content. Independent testing: 100% in a [2023 study](https://doi.org/10.1515/opis-2022-0158); missed all 40 fully AI-written papers in a [2026 study](https://doi.org/10.1007/s40979-026-00226-w).
 
 ### Sapling AI
 **URL:** https://sapling.ai  
-**Notes:** Strong performance in independent tests; matched or outperformed top competitors in several comparison studies.
+**Notes:** 65% in a [2023 comparison](https://doi.org/10.1515/opis-2022-0158), one of the two least accurate of 16 detectors.
 
 ### ZeroGPT
 **URL:** https://zerogpt.com  
-**Notes:** Free, widely used. Accuracy varies significantly in independent tests.
+**Notes:** Free, widely used. Accuracy varies by test: 87% in a [2023 study](https://doi.org/10.1515/opis-2022-0158), 91% in a [2024 study](https://doi.org/10.3389/feduc.2024.1374889).
 
 ---
 
@@ -198,7 +198,7 @@ Understanding detectors matters for two reasons: knowing what signals trigger th
 
 These tools rewrite AI text to score higher on human detection. Most are content farms with marketing claims far exceeding independent validation. Useful as a first pass; human editorial is still required for authentic voice.
 
-**The limits of humanizer tools:** They can improve perplexity and burstiness scores, but the SEJ/arxiv research finding stands — patterns are encoded at the word-distribution level and persist even through LLM-to-LLM rewriting. A humanizer tool is a good first step, not a solution.
+**The limits of humanizer tools:** They can change a detector's score, but not reliably. In a [2025 University of Chicago study](https://www.nber.org/papers/w34223), Pangram still caught nearly all the text that had been through a humanizer. Treat a humanizer as a first step at most.
 
 | Tool | URL | Notes |
 |---|---|---|
@@ -230,19 +230,19 @@ Built by Wikipedia editors dealing with AI-generated article submissions. Ground
 
 ### Search Engine Journal: AI Writing Fingerprints
 **URL:** https://www.searchenginejournal.com/ai-writing-fingerprints-how-to-spot-fix-ai-generated-content/541613/  
-Reports on the arxiv.org classifier study achieving 97.1% accuracy in attributing text to specific LLMs. Documents per-model vocabulary signatures (aidiolects) and five specific remediation techniques. Key finding: patterns persist through LLM-to-LLM rewriting.
+Reports on the arxiv.org study that told five AI models apart with 97.1% accuracy. Covers per-model vocabulary signatures and five specific remediation techniques. Its phrase list swaps Gemini and DeepSeek; the study's own figure has them the other way around.
 
 ### Contently: How to Edit the AI-isms Out of Your Content
 **URL:** http://contently.com/2025/10/14/how-to-edit-the-ai-isms-out-of-your-content-no-detectors-needed/  
-Professional editorial perspective from a major content agency. Practical workflow: cut padded language and limp verbs, inject specific names and data, fact-check every source, add expert quotes (via HARO, LinkedIn). Stanford study cited: edited AI content scored 47% higher on originality metrics than raw outputs.
+Professional editorial perspective from a major content agency. Practical workflow: cut padded language and limp verbs, inject specific names and data, fact-check every source, add expert quotes (via HARO, LinkedIn).
 
 ### Tom Orbach: The "Anti-AI" Writing Cheat Sheet
 **URL:** https://www.marketingideas.com/p/the-anti-ai-writing-cheat-sheet  
-Paywalled (paid Substack). The accessible preview establishes: 13 fixable AI patterns (with before/after fixes), a 100+ banned words/phrases list, instructions for adding voice back after AI strips it out, and a copy-paste auto-fix prompt. Orbach's framing is useful: the problem is pattern-based, not tone-based. "AI writes in very specific patterns that are invisible to the writer but obvious to everyone reading."
+Paywalled (paid Substack). The accessible preview establishes: 30+ AI patterns (15+ with before/after fixes), a 100+ banned words/phrases list, instructions for adding voice back after AI strips it out, and a copy-paste auto-fix prompt. Orbach's framing is useful: the problem is pattern-based, not tone-based. "AI writes in very specific patterns that are invisible to the writer but obvious to everyone reading."
 
 ### Will Francis: How to Stop Claude Writing Like an AI
 **URL:** https://willfrancis.com/how-to-stop-claude-writing-like-an-ai/  
-Practical guide to using Claude's custom instructions to suppress AI patterns at generation. Includes the full verbatim prompt (reproduced above). References Max Planck Institute research finding AI vocabulary words spiked 50%+ in published human writing post-ChatGPT.
+Practical guide to using Claude's custom instructions to suppress AI patterns at generation. The page has been revised since this guide was compiled, and the full prompt is now a free download after email signup. The original version is reproduced above.
 
 ### The Augmented Educator: Ten Telltale Signs of AI-Generated Text
 **URL:** https://www.theaugmentededucator.com/p/the-ten-telltale-signs-of-ai-generated  
@@ -250,11 +250,11 @@ Accessible 10-sign taxonomy, educational framing. Useful for quick orientation.
 
 ### Originality.AI: Perplexity and Burstiness in Writing
 **URL:** https://originality.ai/blog/perplexity-and-burstiness-in-writing  
-Explains the two primary metrics AI detectors use. Essential for understanding why structural uniformity is harder to mask than vocabulary.
+Explains the two metrics early AI detectors relied on. It defines burstiness differently, as clusters of repeated words.
 
 ### Pangram Labs: Walking Through AI's Most Overused Phrases
 **URL:** https://www.pangram.com/blog/walking-through-ai-phrases  
-From the team that trains classifiers on 28 million human documents. Their key finding: structural regularity outweighs vocabulary as a detection signal. Fixing words while leaving rhythm untouched doesn't fool structural classifiers.
+From a team that draws its training data from a pool of about 28 million human documents. A list of phrases that turn up far more often in AI text, with how many times more often. Pangram says such phrases are [one signal among many](https://www.pangram.com/knowledge-hub/how-does-pangram-work) in its classifier.
 
 ### Pangram Labs: Why Perplexity and Burstiness Fail to Detect AI
 **URL:** https://www.pangram.com/blog/why-perplexity-and-burstiness-fail-to-detect-ai  
@@ -281,11 +281,11 @@ Additional curated list with commentary.
 
 ### arxiv: Identifying which LLM wrote a given text (February 2025)
 **URL:** https://arxiv.org/pdf/2502.12150  
-The study reported by SEJ. 97.1% accuracy in attributing text to specific LLMs. Key findings: per-model vocabulary signatures persist through rewriting/translation/summarization; patterns are encoded at word-distribution level, not just surface vocabulary.
+The study reported by SEJ, "Idiosyncrasies in Large Language Models." 97.1% accuracy in telling five AI models apart; it didn't compare AI text with human text. Accuracy stayed above 91% after paraphrasing or translation and fell to about 58% after a summary.
 
-### ScienceDirect: Humanizing AI-Generated Text: Techniques and Future Directions
+### Riju Marwah: Humanizing AI-Generated Text: Techniques and Future Directions
 **URL:** https://www.academia.edu/123664396/Humanizing_AI_Generated_Text_Techniques_and_Future_Directions  
-Academic survey of humanization techniques: lexical substitution, sentence restructuring, sentiment adjustment, idiomatic expression insertion.
+Three-page overview of humanization techniques: lexical substitution, sentence restructuring, sentiment adjustment, idiomatic expression insertion.
 
 ### ScienceDirect: Linguistic fingerprints in human and AI-generated texts (NLP approach)
 **URL:** https://www.sciencedirect.com/science/article/pii/S2215039026000056  
@@ -303,7 +303,7 @@ Academic context; useful for the educational/writing program perspective on what
 
 ## The detection-evasion ecosystem (context, not recommendation)
 
-For background awareness: an entire industry has built tools specifically to bypass AI detectors — marketed to students, content creators, and professionals under the banner of "humanization." These tools typically work by adjusting burstiness (sentence length variation) and perplexity scores, and cross-checking against multiple detectors before delivery.
+For background awareness: an entire industry has built tools specifically to bypass AI detectors — marketed to students, content creators, and professionals under the banner of "humanization." These tools typically work by adjusting perplexity (how predictable the words are) and burstiness (how much that varies), and cross-checking against multiple detectors before delivery.
 
 The ethical issues in educational contexts are real and not addressed here. From a craft perspective, the relevant finding is that these tools can improve detection scores without actually producing good writing — they optimize for the metric, not the result. A piece can pass GPTZero and still read as obviously machine-generated to a human reader with good editorial instincts.
 

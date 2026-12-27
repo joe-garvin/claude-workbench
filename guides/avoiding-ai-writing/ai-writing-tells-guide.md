@@ -10,7 +10,9 @@ A reader encounters a paragraph and something tells them — "AI wrote this" —
 
 Language models are trained on the patterns of human writing and optimized to produce what is most expected next. That optimization produces text that is grammatically flawless, structurally tidy, and stylistically dead — the average of a billion documents rather than any individual's voice. It reads like the platonic corporate memo: complete, correct, and forgettable.
 
-Tom Orbach (Director of Growth Marketing at Google, Forbes 30 Under 30) frames the problem precisely: "The problem is that AI writes in very specific patterns that are invisible to the writer but obvious to everyone reading." Most people trying to fix this ask AI to "add a personal touch." That misses the point. The problem is more related to pattern than tone.
+Tom Orbach (Director of Growth Marketing at Wiz, which Google owns, Forbes 30 Under 30) frames the problem precisely: "The problem is that AI writes in very specific patterns that are invisible to the writer but obvious to everyone reading." Most people trying to fix this ask AI to "add a personal touch." That misses the point. The problem is more related to pattern than tone.
+
+Research on readers is less sure. In a [2023 study](https://doi.org/10.1073/pnas.2208839120) of 4,600 people, participants couldn't tell AI-written personal profiles from human ones. Practice helps: when five people who often use AI for writing [judged 300 articles](https://arxiv.org/abs/2501.15654), their majority vote was wrong on one.
 
 ---
 
@@ -25,11 +27,11 @@ Tom Orbach (Director of Growth Marketing at Google, Forbes 30 Under 30) frames t
 - *Metaphor nouns*: landscape, tapestry, realm, ecosystem, beacon, symphony, cornerstone, paradigm
 - *Filler verbs*: serves as, features (verb), boasts, presents, encompasses, underpins, underscores
 
-These words are massively overrepresented in AI text relative to human text. Research from the Max Planck Institute found that "words like these have spiked in usage by over 50% in published writing since ChatGPT launched" — including in human writing, as people unconsciously absorb AI's vocabulary.
+These words turn up far more often in AI text than in human text. They're also spreading into how people talk. [Max Planck Institute researchers](https://arxiv.org/abs/2409.01754) analyzed more than 700,000 hours of podcasts and found that words such as *delve*, *boast* and *meticulous* rose abruptly in unscripted speech after ChatGPT launched.
 
 **"Delve" as the canonical example.** The word "delve" became the public symbol of AI writing in 2023–2024 because ChatGPT used it at extraordinary frequency. It's an academic-register word that sounds sophisticated while saying nothing specific: "let's delve into this topic." By 2025, it had become so flagged that models started suppressing it, but the underlying impulse — reaching for the fanciest thesaurus synonym — persists.
 
-**Aidiolects.** Research achieving 97.1% accuracy in identifying which AI wrote a given piece found that each model has a distinct vocabulary signature — what researchers call "aidiolects." ChatGPT favors "certainly," "such as," "overall," and "below is." Claude leans on "according to the text," "based on," "both," "the text." DeepSeek overuses "crucial," "essentially," "here's a breakdown." These per-model signatures persist even after rewriting, translation, or summarization by another LLM. The patterns are encoded at the word-distribution level and don't wash out easily.
+**Aidiolects.** A [2025 study](https://arxiv.org/abs/2502.12150) that could tell which of five AI models wrote a piece 97.1% of the time found that each model has its own characteristic words. [Other researchers](https://arxiv.org/abs/2509.10179) call these signatures "aidiolects." ChatGPT favors "certainly," "such as," "overall," and "below is." Claude leans on "according to the text," "based on," "both," "the text." Gemini overuses "crucial," "essentially," "here's a breakdown." These signatures mostly survive paraphrasing and translation by another LLM, and fade more in a summary. The models tested date from 2024 and early 2025, so newer ones may differ.
 
 **Copula avoidance.** AI avoids "is" and "has" by substituting fancier verbs: "serves as," "features," "boasts," "represents," "presents." This sounds like a press release. The fix is defaulting to "is" or "has" unless a more specific verb genuinely adds meaning.
 
@@ -72,7 +74,7 @@ These are the most flagged location for AI phrases — introductions far outpace
 
 **Paragraph length uniformity.** AI produces paragraphs of nearly identical size. Human writing has natural variation: some paragraphs are one sentence; some run longer. If every paragraph is 3–5 sentences, it's a structural tell.
 
-**Sentence length uniformity.** The metronomic rhythm — most sentences 15–25 words — is a strong detector signal. Human writing mixes short punchy sentences (3–8 words) with longer flowing ones. Fragments work. Questions break the pattern.
+**Sentence length uniformity.** The metronomic rhythm — most sentences 15–25 words — sounds mechanical. Human writing mixes short punchy sentences (3–8 words) with longer flowing ones. Fragments work. Questions break the pattern.
 
 **Excessive structure.** More than 3 headings in under 300 words is almost always AI trying to look organized. "Overview," "Key Points," "Summary," "Conclusion," "Introduction" are default AI scaffolding — use headers that tell the reader something specific.
 
@@ -108,15 +110,15 @@ AI detectors operate on two primary metrics:
 
 **Perplexity** measures how predictable the text is — how well an AI can predict what word comes next. Low perplexity means the text used high-probability words in expected positions. AI writes to minimize perplexity by construction. Human writers choose words for reasons a language model doesn't optimize for: memory, rhythm, specificity, humor, context only the writer has. Those choices register as perplexity spikes.
 
-By GPTZero's public methodology: human writing averages ~80–100 perplexity units; GPT-4 output averages ~20–30.
+GPTZero's own explainer says a score above 85 is more likely than not from a human, and that there's no absolute scale.
 
-**Burstiness** measures variation in sentence structure and length. Human writing has high burstiness — a mix of short, staccato sentences and long flowing ones. AI text is metronomic: it clusters around uniform sentence lengths and consistent rhythmic patterns, producing low burstiness scores.
+**Burstiness** is how much perplexity varies across a document. People tend to mix predictable sentences with surprising ones, and AI text stays more even. The word is often used loosely for variation in sentence length, which is the version you can edit for: mix short, staccato sentences with long flowing ones.
 
-GPTZero's burstiness scores: humans spread 0.6–1.2; GPT output clusters around 0.2–0.4.
+GPTZero says there's no set threshold for burstiness.
 
-**The detection limit.** These metrics are increasingly circumventable by humanizer tools. Pangram Labs, which trains a classifier on 28 million human documents, argues that structural regularity is a more robust signal than vocabulary. Fixing the flagged words while leaving the rhythm untouched still reads as AI-generated. Detection tools' claimed accuracy rates (often 99%+) are disputed; independent testing typically shows 76–90% real-world accuracy, with false positive rates that vary significantly.
+**The detection limit.** Detectors vary widely, and their claimed accuracy (often 99% or more) doesn't always hold up. In a [2025 University of Chicago study](https://www.nber.org/papers/w34223), Pangram made almost no errors, even on text run through a humanizer. In a [2026 test on 160 academic papers](https://doi.org/10.1007/s40979-026-00226-w), Turnitin, GPTZero, Copyleaks and Pangram all cleared every human paper, but the first three missed all 40 of the fully AI-written ones. Pangram caught most of them. The authors say a detector score shouldn't be the only evidence when the stakes are high.
 
-**The fingerprint persistence problem.** Per the arxiv study (February 2025): AI writing patterns persist even when texts are rewritten, translated, or summarized by another LLM. Patterns are encoded at the word-distribution level. The remediation has to involve genuine human intervention — not AI paraphrasing AI.
+**The fingerprint persistence problem.** A [2025 study](https://arxiv.org/abs/2502.12150) trained a classifier to tell which of five AI models wrote a text. It was right 97.1% of the time, and still more than 91% of the time when trained and tested on text that another LLM had paraphrased or translated. With summaries, that fell to about 58%, where guessing would get 20%. The study didn't test human editing. This guide's advice is to do the rewrite yourself rather than have AI paraphrase AI.
 
 ---
 
