@@ -1,6 +1,6 @@
 # UI craft
 
-**Date:** 2026-11-23
+**Date:** 2026-11-23, updated 2026-11-29
 
 The rules I give Claude when it builds web pages, HTML artifacts, dashboards, and small sites for me. They exist so the work looks chosen by a person rather than generated: no stock AI styles, and a set of small, checkable craft details drawn from people who have written carefully about interfaces. Credits are at the end.
 
@@ -151,7 +151,7 @@ Check text contrast with APCA. WCAG 2 AA stays the legal floor, but APCA judges 
 ## Motion
 
 - Animate only `transform` and `opacity`. Never `transition: all`.
-- Default easing is ease-out. No bounce or elastic. Drag and swipe use critically damped springs, with bounce only after a flick.
+- Default easing is ease-out. No bounce or elastic, except the small spring bounce after a flick described under Gestures.
 - Interaction feedback finishes within 200ms. Exits run shorter than entrances.
 - Don't animate things seen many times a day. No load-in animations or hover lifts on routine UI. A hero may stagger by about 100ms on first load only.
 - Buttons scale to 0.97 on `:active` and respond on pointer-down.
@@ -160,6 +160,20 @@ Check text contrast with APCA. WCAG 2 AA stays the legal floor, but APCA judges 
 - Motion that plays on its own must be muted and non-essential, pause when off-screen, and offer a pause control if it runs longer than 5 seconds. Avoid slow loops near one cycle every five seconds.
 - Don't animate large `blur()` or `backdrop-filter` surfaces.
 - Every animation has a `prefers-reduced-motion` variant, usually a plain fade, which also drops blur.
+
+## Gestures
+
+Only for pages with something a person drags, swipes, or flicks, such as a sheet, drawer, carousel, or swipeable row. These rules come from Emil Kowalski's apple-design skill, which distills Apple's Designing Fluid Interfaces talk.
+
+- Anything a finger moves runs on a spring, not a CSS transition or keyframes, so it can be grabbed and reversed mid-flight.
+- Springs are critically damped by default (damping 1.0 with a response of 0.3 to 0.4s, or `bounce: 0` in Motion). Use damping of about 0.8 (`bounce: 0.2`) only after a fast flick.
+- On grab, start from the live on-screen value, never the target, so nothing jumps. Keep the grab offset and use `setPointerCapture`.
+- Track the pointer 1:1 during the drag, then hand the release velocity to the spring.
+- Pick the snap point from where the flick is heading. Project the resting position with `current + (v / 1000) * d / (1 - d)`, with d about 0.998, then snap to the nearest stop.
+- At an edge, rubber-band with growing resistance instead of stopping hard: `(over * dim * 0.55) / (dim + 0.55 * |over|)`.
+- Wait for about 10px of movement before committing a drag to an axis.
+- Under `prefers-reduced-motion`, snap to the stop with a short opacity fade instead of moving.
+- Check gesture motion in slow motion before delivering.
 
 ## Interaction
 
@@ -193,7 +207,7 @@ Before delivering any page, check it against every section above and fix what fa
 5. A theme toggle follows the system first and persists. `color-scheme` and `theme-color` match.
 6. Borders are alpha. Shadows are layered and tinted. No pure black or white.
 7. One accent per view, one primary button per view.
-8. Motion uses transform and opacity, ease-out, under 200ms, with reduced-motion variants.
+8. Motion uses transform and opacity, ease-out, under 200ms, with reduced-motion variants. Anything draggable moves on a spring with momentum and rubber-banding.
 9. Focus rings, hit targets, labels, and the empty, loading, and error states are all present.
 10. Choices the owner marked as deliberate are untouched, and any conflicts are flagged.
 

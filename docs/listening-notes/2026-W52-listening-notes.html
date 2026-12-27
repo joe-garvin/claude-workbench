@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listening Notes — W52 · December 2026</title>
+<meta name="theme-color" content="#f9f8f6">
+<script>
+(function () {
+  var root = document.documentElement, mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function saved() { try { return localStorage.getItem('listening-notes-theme'); } catch (e) { return null; } }
+  function apply(t) {
+    root.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#171513' : '#f9f8f6';
+    var b = document.querySelector('.theme-toggle');
+    if (b) { b.textContent = t === 'dark' ? 'Light' : 'Dark'; b.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' theme'); }
+  }
+  function current() { return saved() || (mq.matches ? 'dark' : 'light'); }
+  apply(current());
+  mq.addEventListener('change', function () { apply(current()); });
+  document.addEventListener('DOMContentLoaded', function () {
+    apply(current());
+    document.querySelector('.theme-toggle').addEventListener('click', function () {
+      var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('listening-notes-theme', t); } catch (e) {}
+      apply(t);
+    });
+  });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --stone-50:  #f9f8f6; --stone-100: #f0eeea; --stone-200: #e4e1db; --stone-300: #ccc8c0;
+  --stone-800: #292524; --stone-900: #1c1917; --stone-950: #0c0a09;
+  --accent:  #2D6A4F; --cobalt:  #003B8E; --golden:  #a07010;
+  --text-primary:   #111010; --text-secondary: #2e2a27; --text-tertiary:  #6a6259;
+  --rule:        rgba(15,13,12,0.10); --rule-strong: rgba(15,13,12,0.24);
+  --font-sans: 'IBM Plex Sans', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --link-rule: rgba(0,59,142,0.28); --art-size: 200px; --col-gap:  48px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body { font-family: var(--font-sans); background: var(--stone-50); color: var(--text-primary); -webkit-font-smoothing: antialiased; line-height: 1.6; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+.site-header { position: sticky; top: 0; z-index: 100; background: var(--stone-50); border-bottom: 1px solid var(--rule-strong); padding: 18px 0; }
+.site-header .inner { max-width: 1160px; margin: 0 auto; padding: 0 48px; display: flex; align-items: baseline; justify-content: space-between; }
+.header-title { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+.header-week { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+.page { max-width: 1160px; margin: 0 auto; padding: 0 48px; }
+.hero { padding: 80px 0 60px; border-bottom: 1px solid var(--rule-strong); }
+.hero-eyebrow { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 24px; }
+.hero-lockup { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.hero-title { font-size: clamp(52px, 7vw, 96px); font-weight: 300; letter-spacing: -0.035em; line-height: 0.92; color: var(--text-primary); }
+.hero-title em { font-style: normal; color: var(--text-primary); }
+.hero-stats { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; padding-bottom: 6px; }
+.hero-stat { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.06em; color: var(--text-tertiary); text-align: right; }
+.hero-stat strong { color: var(--text-secondary); font-weight: 500; }
+.hero-rule { margin-top: 40px; border: none; border-top: 1px solid var(--rule); }
+.section { padding: 0 0 64px; border-bottom: 1px solid var(--rule); }
+.section-head { margin: 0 -48px 52px; border-top: 2px solid var(--text-primary); background: var(--stone-100); padding: 11px 48px; display: flex; align-items: baseline; gap: 20px; }
+.section-index { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-tertiary); flex-shrink: 0; }
+.section-label { font-size: 14px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-primary); }
+.section-label span { font-family: var(--font-mono); font-size: 14px; font-weight: 400; color: var(--text-tertiary); margin-left: 12px; letter-spacing: 0.06em; }
+.entry { display: grid; grid-template-columns: var(--art-size) 1fr; gap: 0 var(--col-gap); padding-bottom: 52px; margin-bottom: 52px; border-bottom: 1px solid var(--rule); }
+.entry:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+.art-wrap { position: relative; width: var(--art-size); flex-shrink: 0; }
+.art-wrap a { display: block; }
+.art-wrap img { display: block; width: var(--art-size); height: var(--art-size); object-fit: cover; background: var(--stone-200); }
+.art-wrap a:hover img { opacity: 0.88; transition: opacity 0.2s; }
+.art-placeholder { display: block; width: var(--art-size); height: var(--art-size); background: var(--stone-100); border: 1px solid var(--stone-200); }
+.art-tag { position: absolute; top: 0; left: 0; font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 7px; line-height: 1; }
+.art-tag.new { background: #1c1917; color: #f9f8f6; }
+.art-tag.known { background: #003B8E; color: #f9f8f6; }
+.art-tag.wild { background: #a07010; color: #0c0a09; }
+.entry-body { border-left: 1px solid var(--rule-strong); padding-left: var(--col-gap); display: flex; flex-direction: column; justify-content: center; }
+.entry-body { min-width: 0; }
+.entry-artist { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; color: var(--text-primary); margin-bottom: 2px; }
+.entry-album { font-size: 24px; font-weight: 300; letter-spacing: -0.025em; line-height: 1.1; color: var(--text-secondary); margin-bottom: 14px; }
+.entry-meta { display: flex; flex-wrap: wrap; gap: 0 20px; font-family: var(--font-mono); font-size: 14px; color: var(--text-tertiary); letter-spacing: 0.05em; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+.entry-copy { font-size: 16px; line-height: 1.7; color: var(--text-secondary); max-width: 60ch; margin-bottom: 22px; }
+.entry-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.link { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cobalt); border-bottom: 1px solid var(--link-rule); padding-bottom: 1px; transition: opacity 0.15s; white-space: nowrap; }
+.link:hover { opacity: 0.7; }
+.link.primary { font-weight: 500; }
+.also-grid { display: grid; grid-template-columns: var(--art-size) 1fr; gap: 0 var(--col-gap); }
+.also-items { border-left: 1px solid var(--rule-strong); padding-left: var(--col-gap); }
+.also-item { display: flex; gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.also-item:first-child { padding-top: 0; }
+.also-item:last-child { border-bottom: none; }
+.also-n { font-family: var(--font-mono); font-size: 14px; color: var(--text-tertiary); flex-shrink: 0; width: 22px; }
+.also-text { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+.also-text strong { font-weight: 500; color: var(--text-primary); }
+.site-footer { padding: 40px 0 56px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-note { font-size: 14px; font-style: italic; color: var(--text-tertiary); max-width: 70ch; line-height: 1.6; }
+.footer-stamp { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); white-space: nowrap; }
+
+html { color-scheme: light; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --stone-50: #171513; --stone-100: #211e1b; --stone-200: #35312c;
+  --cobalt: #9dbcf2; --link-rule: rgba(157,188,242,0.4);
+  --text-primary: #f3f0eb; --text-secondary: #ddd8d0; --text-tertiary: #b5ada2;
+  --rule: rgba(255,250,240,0.12); --rule-strong: rgba(255,250,240,0.26);
+}
+.header-right { display: flex; align-items: baseline; gap: 24px; }
+.theme-toggle { font: inherit; font-size: 14px; color: var(--cobalt); background: none; border: 0; border-bottom: 1px solid var(--link-rule); padding: 0; cursor: pointer; position: relative; }
+.theme-toggle::after { content: ""; position: absolute; inset: -12px -10px; }
+a:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.header-title a { border-bottom: 1px solid var(--link-rule); }
+@media (max-width: 760px) {
+  .site-header .inner, .page { padding: 0 20px; }
+  .site-header .inner { flex-wrap: wrap; gap: 4px 20px; }
+  .hero { padding: 48px 0 36px; }
+  .hero-stats { align-items: flex-start; }
+  .hero-stats { flex-shrink: 1; }
+  .hero-stat { text-align: left; }
+  .section-head { margin: 0 -20px 36px; padding: 11px 20px; }
+  .entry { grid-template-columns: 1fr; gap: 20px; }
+  .entry-body, .also-items { border-left: 0; padding-left: 0; }
+  .also-grid { grid-template-columns: 1fr; }
+  .also-grid > div:first-child { display: none; }
+}
+.also-link { color: var(--cobalt); border-bottom: 1px solid var(--link-rule); }
+.also-text { max-width: 72ch; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <span class="header-title"><a href="index.html">Still Point — Listening Notes</a></span>
+    <span class="header-right"><span class="header-week">W52 · 24 December 2026</span><button type="button" class="theme-toggle">Dark</button></span>
+  </div>
+</header>
+<div class="page">
+  <div class="hero">
+    <p class="hero-eyebrow">Weekly digest · December 24, 2026</p>
+    <div class="hero-lockup">
+      <h1 class="hero-title">Listening<br>Notes <em>№52</em></h1>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>Sources</strong> — Boomkat Weekly (18 December), Bandcamp, Igloo, RA</div>
+        <div class="hero-stat"><strong>Picks</strong> — 3 new discoveries · 2 known artists · 1 wildcard</div>
+        <div class="hero-stat"><strong>RA</strong> — news and podcast pages only, reviews page not reachable</div>
+      </div>
+    </div>
+    <hr class="hero-rule">
+  </div>
+
+  <section class="section">
+    <div class="section-head"><span class="section-index">01</span><h2 class="section-label">New Discoveries <span>×3</span></h2></div>
+
+    <div class="entry">
+      <div class="art-wrap">
+        <a href="https://boomkat.com/artists/ingri-hoyland/releases/fasqpu3w/container-for-wee-objects" target="_blank" rel="noopener">
+          <img src="https://f4.bcbits.com/img/a1806278325_0.jpg" alt="Ingri Høyland, Container for Wee Objects, album cover" loading="lazy">
+        </a>
+        <div class="art-tag new">New</div>
+      </div>
+      <div class="entry-body">
+        <div class="entry-artist">Ingri Høyland</div>
+        <div class="entry-album">Container for Wee Objects</div>
+        <div class="entry-meta">
+          <span>15 love</span><span>Electroacoustic · Ambient</span><span>November 2026, vinyl now in</span>
+        </div>
+        <p class="entry-copy">Høyland is a Norwegian composer based in Copenhagen, and most of this record took shape at a family cottage in the mountains. The label calls it a form of musical regionalism, “not pastoral, not nostalgic,” which is a useful warning about what kind of cabin record to expect. Synthetic sounds pass for acoustic ones and the other way around, with Pauline Hogstrand’s viola and Carolyn Goodwin’s clarinet moving through the electronics. Nobukazu Takemura mixed six of the eleven tracks. Boomkat names it one of its discoveries of the year and points to Carmen Villain, Kim Hiorthøy, and Laurel Halo.</p>
+        <div class="entry-links">
+          <a href="https://boomkat.com/artists/ingri-hoyland/releases/fasqpu3w/container-for-wee-objects" class="link primary" target="_blank" rel="noopener">Boomkat ↗</a>
+          <a href="https://ingrihoyland.bandcamp.com/album/container-for-wee-objects" class="link" target="_blank" rel="noopener">Bandcamp ↗</a>
+          <a href="https://www.youtube.com/results?search_query=Ingri+H%C3%B8yland+Container+for+Wee+Objects+15+love" class="link" target="_blank" rel="noopener">Preview on YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="art-wrap">
+        <a href="https://honestjons.com/shop/artist/Kassem_Mosse/release/The_End_Of_Everything" target="_blank" rel="noopener">
+          <img src="https://f4.bcbits.com/img/a1183083436_0.jpg" alt="Kassem Mosse, The End Of Everything, album cover" loading="lazy">
+        </a>
+        <div class="art-tag new">New</div>
+      </div>
+      <div class="entry-body">
+        <div class="entry-artist">Kassem Mosse</div>
+        <div class="entry-album">The End Of Everything</div>
+        <div class="entry-meta">
+          <span>Honest Jon’s</span><span>House · Techno · Dub</span><span>December 2026</span>
+        </div>
+        <p class="entry-copy">Four tracks on a 12-inch, and by the label’s account a more direct, dance-floor-minded record than his recent ones, with more dread in it. The opener, “Clouded Peeling Laminate,” sets smudged keys against brittle percussion and drops into a dub section singed with white noise. “Second Failed Delivery” loosens the drums and swaps metal for wood. By “Sinking Into Rocks” the tension has mostly drained off. The titles sound like a bad week for a courier, which suits the mood.</p>
+        <div class="entry-links">
+          <a href="https://honestjons.com/shop/artist/Kassem_Mosse/release/The_End_Of_Everything" class="link primary" target="_blank" rel="noopener">Honest Jon’s ↗</a>
+          <a href="https://kmos.bandcamp.com/album/the-end-of-everything" class="link" target="_blank" rel="noopener">Bandcamp ↗</a>
+          <a href="https://www.youtube.com/results?search_query=Kassem+Mosse+The+End+Of+Everything+Honest+Jon%27s" class="link" target="_blank" rel="noopener">Preview on YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="art-wrap">
+        <a href="https://analogicalforce.bandcamp.com/album/af071lp-borough-ghoul" target="_blank" rel="noopener">
+          <img src="https://f4.bcbits.com/img/a1271961099_0.jpg" alt="James Shinra, Borough Ghoul, album cover" loading="lazy">
+        </a>
+        <div class="art-tag new">New</div>
+      </div>
+      <div class="entry-body">
+        <div class="entry-artist">James Shinra</div>
+        <div class="entry-album">Borough Ghoul</div>
+        <div class="entry-meta">
+          <span>Analogical Force</span><span>IDM · Electro · Breakbeat</span><span>December 2026</span>
+        </div>
+        <p class="entry-copy">Shinra’s third album, on a Madrid label that Igloo Magazine credits with reviving the braindance spirit of Rephlex. The review hears The Tuss in the title track, 303 and dry 707 drums in “Train,” and mid-’90s ambient techno in “Monument,” where he slows down and plays piano. The closer, “Highland,” is an ambient rework of “M1Flutter” from two tracks earlier. It wears the Aphex Twin debt openly, so the question is whether the melodies hold up on their own. The reviewer thinks they do.</p>
+        <div class="entry-links">
+          <a href="https://analogicalforce.bandcamp.com/album/af071lp-borough-ghoul" class="link primary" target="_blank" rel="noopener">Bandcamp ↗</a>
+          <a href="https://igloomag.com/reviews/james-shinra-borough-ghoul-analogical-force" class="link" target="_blank" rel="noopener">Igloo review ↗</a>
+          <a href="https://www.youtube.com/results?search_query=James+Shinra+Borough+Ghoul+Analogical+Force" class="link" target="_blank" rel="noopener">Preview on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-index">02</span><h2 class="section-label">New Releases from Artists You Know <span>×2</span></h2></div>
+
+    <div class="entry">
+      <div class="art-wrap">
+        <a href="https://boomkat.com/artists/dopplereffekt/releases/zh1u4jay/infinion-regres" target="_blank" rel="noopener">
+          <img src="https://f4.bcbits.com/img/a0414838268_0.jpg" alt="Dopplereffekt, Infinion Regress, album cover" loading="lazy">
+        </a>
+        <div class="art-tag known">Seen in №22</div>
+      </div>
+      <div class="entry-body">
+        <div class="entry-artist">Dopplereffekt</div>
+        <div class="entry-album">Infinion Regress</div>
+        <div class="entry-meta">
+          <span>De:tuned</span><span>Beatless · Electronic</span><span>December 2026</span>
+        </div>
+        <p class="entry-copy">Last seen here in №22 with “Metasymmetry” on Tresor, which was built for the club. This one drops the drums altogether: two pieces, “Modular Recursion” and “Scale Invariance,” a little over eleven minutes in all, with Beatrice Ottmann’s voice carried through the synthesis. It’s the sixtieth release for the Belgian label De:tuned, with a sleeve by Openmind, better known as DJ Food. A short record, and a good way to hear what’s left of the Dopplereffekt sound once the electro is taken out.</p>
+        <div class="entry-links">
+          <a href="https://boomkat.com/artists/dopplereffekt/releases/zh1u4jay/infinion-regres" class="link primary" target="_blank" rel="noopener">Boomkat ↗</a>
+          <a href="https://detunedrecords.bandcamp.com/album/infinion-regress" class="link" target="_blank" rel="noopener">Bandcamp ↗</a>
+          <a href="https://www.youtube.com/results?search_query=Dopplereffekt+Infinion+Regress+De%3Atuned" class="link" target="_blank" rel="noopener">Preview on YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="art-wrap">
+        <a href="https://boomkat.com/artists/sa-pa/releases/ctahsdv5/rhythm-from-ambient" target="_blank" rel="noopener">
+          <img src="https://f4.bcbits.com/img/a2496978012_0.jpg" alt="Sa Pa, Rhythm From Ambient, album cover" loading="lazy">
+        </a>
+        <div class="art-tag known">Seen in №23</div>
+      </div>
+      <div class="entry-body">
+        <div class="entry-artist">Sa Pa</div>
+        <div class="entry-album">Rhythm From Ambient</div>
+        <div class="entry-meta">
+          <span>Dub Techno For Life</span><span>Dub Techno · Deep House</span><span>September 2026</span>
+        </div>
+        <p class="entry-copy">The first record on Sa Pa’s own label was a pick in №23. The second came out in September, during the gap in these notes, and it’s back in Boomkat’s roundup this week. The title track runs ten minutes on swampy low end and percussion the label likens to gravel. “Rhythm” revives an industrial cut meant for his 2015 EP on MDR. The long “Ballroom Dub” of “Last Dance” is the one to try first if you come to dub techno from the house side.</p>
+        <div class="entry-links">
+          <a href="https://boomkat.com/artists/sa-pa/releases/ctahsdv5/rhythm-from-ambient" class="link primary" target="_blank" rel="noopener">Boomkat ↗</a>
+          <a href="https://sa-pa.bandcamp.com/album/rhythm-from-ambient" class="link" target="_blank" rel="noopener">Bandcamp ↗</a>
+          <a href="https://www.youtube.com/results?search_query=Sa+Pa+Rhythm+From+Ambient+Dub+Techno+For+Life" class="link" target="_blank" rel="noopener">Preview on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-index">03</span><h2 class="section-label">Wildcard <span>×1</span></h2></div>
+
+    <div class="entry">
+      <div class="art-wrap">
+        <a href="https://boomkat.com/artists/johnny-coley/releases/3abzkd2y/as-i-slip-into-the-sky" target="_blank" rel="noopener">
+          <img src="https://f4.bcbits.com/img/a2929601368_0.jpg" alt="Johnny Coley, As I Slip into the Sky, album cover" loading="lazy">
+        </a>
+        <div class="art-tag wild">Wildcard</div>
+      </div>
+      <div class="entry-body">
+        <div class="entry-artist">Johnny Coley</div>
+        <div class="entry-album">As I Slip into the Sky</div>
+        <div class="entry-meta">
+          <span>Lobby Art Editions</span><span>Spoken Word · Buchla · Ambient</span><span>July 2026, vinyl now in</span>
+        </div>
+        <p class="entry-copy">Coley was a poet in Birmingham, Alabama, who died in 2025 at 76. These poems were improvised in early 2025 from a bed in an assisted living facility, into an iPhone resting on his chest, and you can hear him breathe. Joel Nelson, an Alabama-born musician in Portland, set them against a Buchla Music Easel and a couple of other analog synths. It’s a long way from the club, which is what the wildcard slot is for. The last poem has Coley admiring the jacket he was buried in. A companion album of duets with Turner Williams Jr., “Where the Smoke Goes,” arrives alongside it.</p>
+        <div class="entry-links">
+          <a href="https://boomkat.com/artists/johnny-coley/releases/3abzkd2y/as-i-slip-into-the-sky" class="link primary" target="_blank" rel="noopener">Boomkat ↗</a>
+          <a href="https://lobbyarteditions.bandcamp.com/album/as-i-slip-into-the-sky" class="link" target="_blank" rel="noopener">Bandcamp ↗</a>
+          <a href="https://www.youtube.com/results?search_query=Johnny+Coley+As+I+Slip+into+the+Sky+Lobby+Art+Editions" class="link" target="_blank" rel="noopener">Preview on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="section-index">04</span><h2 class="section-label">Also Noted <span>×6</span></h2></div>
+    <div class="also-grid">
+      <div></div>
+      <div class="also-items">
+        <div class="also-item"><span class="also-n">01</span><span class="also-text"><strong><a href="https://iyaka.bandcamp.com/album/infinite-black-inside" class="also-link" target="_blank" rel="noopener">Ibrahim Alfa Jnr — Infinite Black Inside</a></strong> (FO). Out since May and on Bandcamp Daily’s best electronic albums of the year. Twelve short tracks of techno, jazz, and broken beat, chosen from the more than 500 he finished while isolating after two heart attacks.</span></div>
+        <div class="also-item"><span class="also-n">02</span><span class="also-text"><strong><a href="https://julesreidy.bandcamp.com/album/inside-crystals-and-circuitry" class="also-link" target="_blank" rel="noopener">Jules Reidy — Inside, Crystals and Circuitry</a></strong> (Thrill Jockey). One 46-minute piece for MIDI strings and voice, first played through speakers mounted on glass panes in Stockholm. The title is a line spoken by the android in Peter Wollen’s film “Friendship’s Death.”</span></div>
+        <div class="also-item"><span class="also-n">03</span><span class="also-text"><strong><a href="https://boomkat.com/artists/glyn-maier/releases/auqtvtkn/arranges-processes-the-ambient-dub-techno-of-1992-1999" class="also-link" target="_blank" rel="noopener">Glyn Maier — Arranges &amp; Processes The Ambient Dub Techno Of 1992-1999</a></strong> (Softer Recordings). A 90-minute mix stitched together from corrupted lo-fi downloads of early dub techno. Download only.</span></div>
+        <div class="also-item"><span class="also-n">04</span><span class="also-text"><strong><a href="https://motionward.bandcamp.com/album/the-moth" class="also-link" target="_blank" rel="noopener">Cancer House — The Moth</a></strong> (Motion Ward). Boomkat’s album of the year, now on a tape of 150. Slowcore from Chicago, for fans of Talk Talk and Bark Psychosis.</span></div>
+        <div class="also-item"><span class="also-n">05</span><span class="also-text"><strong><a href="https://boomkat.com/artists/joseph-mcgann/releases/puqzc9lj/old-wounds" class="also-link" target="_blank" rel="noopener">Joseph McGann — Old Wounds</a></strong> (Young Echo). The first solo album under his own name from Kahn, whose “Past Life” was noted in №25. Boomkat calls it a spiritual partner to that record, with the dubstep traded for slow Bristol blues.</span></div>
+        <div class="also-item"><span class="also-n">06</span><span class="also-text"><strong><a href="https://ra.co/podcast/1089" class="also-link" target="_blank" rel="noopener">Carmen Villain — RA.1070</a></strong> (Resident Advisor). A mix, not a release: 97 minutes of dub for the solstice, with about a dozen of her own tracks in it, most of them unreleased sketches.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="site-footer">
+    <p class="footer-note">These notes stopped after №25 in June and pick up again here. The weeks between aren’t being filled in. Late December is thin for new records, so a few picks first came out earlier in the year, with the original dates shown. The Høyland is the one to start with.</p>
+    <span class="footer-stamp">Still Point · 2026-W52</span>
+  </div>
+</div>
+</body>
+</html>

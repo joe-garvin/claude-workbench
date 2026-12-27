@@ -1,6 +1,6 @@
 # Before and after
 
-Changes from refreshing pages Claude had built for me earlier, in November 2026. Each entry names the kind of page, what was wrong, what changed, and the rule behind it. The pages themselves are private, so these are written descriptions rather than screenshots.
+Changes from refreshing pages Claude had built for me earlier, in November 2026. Each entry names the kind of page, what was wrong, what changed, and the rule behind it. Most of the pages are private, so these are written descriptions rather than screenshots.
 
 ## Weekly music digest page
 

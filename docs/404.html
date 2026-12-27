@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found · Joe Garvin</title>
+<script>
+// The art images moved to joegarvin.com. GitHub Pages can't redirect image files,
+// so it serves this page for an old image address, and the script sends the visitor on.
+const moved = location.pathname.match(/\/art\/((?:full|img|thumb)\/[\w-]+\.jpg)$/);
+if (moved) location.replace('https://joegarvin.com/experiments/' + moved[1]);
+</script>
+<style>
+  :root { color-scheme:light dark; }
+  body { margin:0; padding:72px 40px; font:17px/1.5 system-ui, sans-serif; }
+  h1 { font-size:28px; font-weight:500; margin:0 0 12px; }
+  p { margin:0 0 8px; }
+  @media (max-width:640px) { body { padding:44px 18px; } }
+</style>
+</head>
+<body>
+<h1>Page not found</h1>
+<p>There's nothing at this address.</p>
+<p><a href="/claude-workbench/">Claude workbench</a></p>
+<p><a href="/claude-workbench/art/">Working drawings</a></p>
+</body>
+</html>

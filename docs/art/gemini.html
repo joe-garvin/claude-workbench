@@ -79,6 +79,8 @@
 </div>
 
 <script>
+// The image files live in the portfolio repo (joe-garvin/portfolio, experiments/). Moving them there breaks this page.
+const IMAGES = 'https://joegarvin.com/experiments';
 const WORKS = [
   { id:'g-079', title:"Seed heads", images:[['g-079',5120,2793]] },
   { id:'g-136', title:"Stitched line", images:[['g-136',5120,2793]] },
@@ -126,7 +128,7 @@ const grid = document.getElementById('grid');
 WORKS.forEach(w => {
   const a = document.createElement('a');
   a.className = 'tile'; a.href = '#' + w.id;
-  a.innerHTML = `<div class="frame"><img src="thumb/${w.images[0][0]}.jpg" alt="${w.title}" loading="lazy" width="900" height="675"></div>
+  a.innerHTML = `<div class="frame"><img src="${IMAGES}/thumb/${w.images[0][0]}.jpg" alt="${w.title}" loading="lazy" width="900" height="675"></div>
     <div class="cap"><span>${w.title}</span><span>${w.images.length > 1 ? w.images.length + ' variations' : ''}</span></div>`;
   grid.appendChild(a);
 });
@@ -160,11 +162,11 @@ function close(push = true) {
 function show(k) {
   cur = k; const e = SEQ[k];
   viewer.classList.remove('zoomed', 'loadingfull'); fullLoaded = false;
-  pic.src = `img/${e.key}.jpg`; pic.alt = e.work.title;
+  pic.src = `${IMAGES}/img/${e.key}.jpg`; pic.alt = e.work.title;
   titleEl.textContent = e.work.title;
   countEl.textContent = e.work.images.length > 1 ? `${e.n + 1} of ${e.work.images.length}` : '';
   layout(); fit();
-  [k + 1, k - 1].forEach(j => { const p = SEQ[(j + SEQ.length) % SEQ.length]; new Image().src = `img/${p.key}.jpg`; });
+  [k + 1, k - 1].forEach(j => { const p = SEQ[(j + SEQ.length) % SEQ.length]; new Image().src = `${IMAGES}/img/${p.key}.jpg`; });
 }
 function layout() {
   const e = SEQ[cur]; if (!e) return;
@@ -190,7 +192,7 @@ function loadFull() {
   viewer.classList.add('loadingfull');
   im.onload = () => { if (cur === k) { pic.src = im.src; viewer.classList.remove('loadingfull'); } };
   im.onerror = () => viewer.classList.remove('loadingfull');
-  im.src = `full/${e.key}.jpg`;
+  im.src = `${IMAGES}/full/${e.key}.jpg`;
 }
 // zoom around a point given in stage coords, to scale ns
 function zoomAt(px, py, ns) {
