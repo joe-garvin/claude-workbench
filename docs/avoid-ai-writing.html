@@ -271,6 +271,17 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
   .copy-list[style*="columns"] { columns: 1 !important; }
   .ds-table { display: block; overflow-x: auto; }
 }
+@media (max-width: 600px) {
+  /* Wide tables become one stacked entry per row; data-label repeats the column heading */
+  .ds-table.stack, .ds-table.stack tbody, .ds-table.stack tr, .ds-table.stack td { display: block; }
+  .ds-table.stack thead { display: none; }
+  .ds-table.stack tbody { border-top: 2px solid var(--ink); }
+  .ds-table.stack tr { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  .ds-table.stack td { padding: 0.15rem 0; border-bottom: 0; overflow-wrap: anywhere; }
+  .ds-table.stack td[data-label]::before { content: attr(data-label) ": "; font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
+  /* Soft wraps only: copied text keeps its original line breaks */
+  .code-block, pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
@@ -1188,16 +1199,16 @@ These mimic insight without providing any.
     <p class="section-desc">Useful for two things: knowing what signals trigger them, and knowing whether your editing actually moved the needle. Treat claimed accuracy rates with healthy skepticism.</p>
 
     <div class="card">
-      <table class="ds-table">
+      <table class="ds-table stack">
         <thead><tr><th>Tool</th><th>Method / strength</th><th>Claimed</th><th>Independent tests</th></tr></thead>
         <tbody>
-          <tr><td><strong>GPTZero</strong><br><a href="https://gptzero.me" class="mono">gptzero.me</a></td><td>Trained classifier. Widely used in education.</td><td>99.9% · under 0.03% FP</td><td>87% (<a href="https://doi.org/10.3389/feduc.2024.1374889">2024</a>); missed all 40 AI papers (<a href="https://doi.org/10.1007/s40979-026-00226-w">2026</a>)</td></tr>
-          <tr><td><strong>Originality.AI</strong><br><a href="https://originality.ai" class="mono">originality.ai</a></td><td>Supervised learning, modified BERT/Roberta. Strong on blog and web content.</td><td>99%</td><td>98% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>); 91% (<a href="https://doi.org/10.3389/feduc.2024.1374889">2024</a>)</td></tr>
-          <tr><td><strong>Winston AI</strong><br><a href="https://gowinston.ai" class="mono">gowinston.ai</a></td><td>General-purpose detector.</td><td>99.98%</td><td>80%, flagging 46% of human texts (<a href="https://doi.org/10.3389/feduc.2024.1374889">2024</a>)</td></tr>
-          <tr><td><strong>Copyleaks</strong><br><a href="https://copyleaks.com" class="mono">copyleaks.com</a></td><td>Multilingual (30+ languages), trained on scholarly papers. Strong on academic, weaker on creative.</td><td>—</td><td>100% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>); missed all 40 AI papers (<a href="https://doi.org/10.1007/s40979-026-00226-w">2026</a>)</td></tr>
-          <tr><td><strong>Turnitin</strong></td><td>Academic standard. Less calibrated to marketing.</td><td>—</td><td>100% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>); missed all 40 AI papers (<a href="https://doi.org/10.1007/s40979-026-00226-w">2026</a>)</td></tr>
-          <tr><td><strong>Sapling AI</strong><br><a href="https://sapling.ai" class="mono">sapling.ai</a></td><td>General-purpose detector. One of the two least accurate of 16 in a 2023 comparison.</td><td>—</td><td>65% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>)</td></tr>
-          <tr><td><strong>ZeroGPT</strong><br><a href="https://zerogpt.com" class="mono">zerogpt.com</a></td><td>Free, widely used. Accuracy varies by test.</td><td>—</td><td>87% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>); 91% (<a href="https://doi.org/10.3389/feduc.2024.1374889">2024</a>)</td></tr>
+          <tr><td><strong>GPTZero</strong><br><a href="https://gptzero.me" class="mono">gptzero.me</a></td><td>Trained classifier. Widely used in education.</td><td data-label="Claimed">99.9% · under 0.03% FP</td><td data-label="Independent tests">87% (<a href="https://doi.org/10.3389/feduc.2024.1374889">2024</a>); missed all 40 AI papers (<a href="https://doi.org/10.1007/s40979-026-00226-w">2026</a>)</td></tr>
+          <tr><td><strong>Originality.AI</strong><br><a href="https://originality.ai" class="mono">originality.ai</a></td><td>Supervised learning, modified BERT/Roberta. Strong on blog and web content.</td><td data-label="Claimed">99%</td><td data-label="Independent tests">98% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>); 91% (<a href="https://doi.org/10.3389/feduc.2024.1374889">2024</a>)</td></tr>
+          <tr><td><strong>Winston AI</strong><br><a href="https://gowinston.ai" class="mono">gowinston.ai</a></td><td>General-purpose detector.</td><td data-label="Claimed">99.98%</td><td data-label="Independent tests">80%, flagging 46% of human texts (<a href="https://doi.org/10.3389/feduc.2024.1374889">2024</a>)</td></tr>
+          <tr><td><strong>Copyleaks</strong><br><a href="https://copyleaks.com" class="mono">copyleaks.com</a></td><td>Multilingual (30+ languages), trained on scholarly papers. Strong on academic, weaker on creative.</td><td data-label="Claimed">—</td><td data-label="Independent tests">100% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>); missed all 40 AI papers (<a href="https://doi.org/10.1007/s40979-026-00226-w">2026</a>)</td></tr>
+          <tr><td><strong>Turnitin</strong></td><td>Academic standard. Less calibrated to marketing.</td><td data-label="Claimed">—</td><td data-label="Independent tests">100% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>); missed all 40 AI papers (<a href="https://doi.org/10.1007/s40979-026-00226-w">2026</a>)</td></tr>
+          <tr><td><strong>Sapling AI</strong><br><a href="https://sapling.ai" class="mono">sapling.ai</a></td><td>General-purpose detector. One of the two least accurate of 16 in a 2023 comparison.</td><td data-label="Claimed">—</td><td data-label="Independent tests">65% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>)</td></tr>
+          <tr><td><strong>ZeroGPT</strong><br><a href="https://zerogpt.com" class="mono">zerogpt.com</a></td><td>Free, widely used. Accuracy varies by test.</td><td data-label="Claimed">—</td><td data-label="Independent tests">87% (<a href="https://doi.org/10.1515/opis-2022-0158">2023</a>); 91% (<a href="https://doi.org/10.3389/feduc.2024.1374889">2024</a>)</td></tr>
         </tbody>
       </table>
     </div>
@@ -1216,7 +1227,7 @@ These mimic insight without providing any.
     </div>
 
     <div class="card">
-      <table class="ds-table">
+      <table class="ds-table stack">
         <thead><tr><th style="width:24%;">Tool</th><th style="width:30%;">URL</th><th>Notes</th></tr></thead>
         <tbody>
           <tr><td><strong>WriteHuman</strong></td><td class="mono"><a href="https://writehuman.ai">writehuman.ai</a></td><td>Claims bypass of most major detectors</td></tr>
