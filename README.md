@@ -7,7 +7,7 @@ I'm Joe Garvin, a writer and content strategist. My work is at [joegarvin.com](h
 ## Guides
 
 - [Avoiding AI writing](https://joe-garvin.github.io/claude-workbench/avoid-ai-writing.html). A reference on what makes writing sound machine-made, how detection works, and how to edit it out. The source notes are in [guides/avoiding-ai-writing](guides/avoiding-ai-writing).
-- [UI craft](guides/ui-craft.md). The rules I give Claude when it builds web pages and artifacts, so they look chosen by a person rather than generated: fonts, banned stock styles, color and contrast, type, motion and gestures, and a review checklist.
+- [UI craft](guides/ui-craft.md). The rules I give Claude when it builds web pages and artifacts, so they look chosen by a person rather than generated: fonts, banned stock styles, color and contrast, type, motion and gestures, and a review checklist. The [ui-craft skill](skills/ui-craft) carries the same rules for Claude to load.
 - [Knowledge base agent guide](guides/knowledge-base-agent-guide.md). How to build a Claude Code agent that researches a topic, judges its sources, and builds a body of notes over time.
 - [Automated book notes](https://gist.github.com/joe-garvin/81b9332bdbf1adce95bf23dc1f90147f). A tutorial for turning a book file into structured notes with Claude, NotebookLM, and Obsidian.
 - [Weekly music digest](https://gist.github.com/joe-garvin/1b57111a07c22b42a71ecb81473d7852). The design behind the music-discovery-digest skill.
@@ -32,6 +32,7 @@ Each skill is a folder with a `SKILL.md` that tells Claude when to use it and ho
 | [prompt-optimizer](skills/prompt-optimizer) | Compresses a long, wandering brain-dump into a short prompt that's ready to run. |
 | [skill-refiner](skills/skill-refiner) | Audits a skill that has outgrown one file and restructures it into references, templates, and examples. |
 | [style-comparison](skills/style-comparison) | Compares Claude's first draft with my finished version, works out what I changed and why, and logs the principles for next time. |
+| [ui-craft](skills/ui-craft) | Applies a set of design rules whenever Claude builds a web page or artifact, so it looks chosen by a person rather than generated. Comes with the research behind the rules and before-and-after notes. |
 | [writing-gists](skills/writing-gists) | Turns what happened across a Claude Code project or session into public how-to gists: finds the reusable methods, proposes a list, drafts for outsiders, and publishes only on your OK. |
 | [zinsser-writing](skills/zinsser-writing) | Reads a draft against the craft principles in William Zinsser's *On Writing Well* and reports what to cut, tighten, and restructure. |
 
