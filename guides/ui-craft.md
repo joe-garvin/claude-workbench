@@ -224,7 +224,7 @@ Only for pages with something a person drags, swipes, or flicks, such as a sheet
 
 ## Review pass
 
-Before delivering any page, look at it as well as checking the code. Take screenshots at 360px, laptop width, and ultra-wide, in both themes. Compare them with the chosen direction and the references, fix the biggest problem first, and take new screenshots. Do at least two rounds on a new page. If screenshots aren't possible, say so plainly.
+Before delivering any page, look at it as well as checking the code. Take screenshots at 360px, laptop width, and ultra-wide, in both themes. Compare them with the chosen direction and the references, fix the biggest problem first, and take new screenshots. Do two rounds on a new page, then stop. If screenshots aren't possible, say so plainly.
 
 Then check the page against every section above and fix what fails. A quick checklist:
 
