@@ -13,7 +13,32 @@ The research behind the rules, grouped by topic with sources, is in `references/
 
 - Choices the user marked as deliberate in a page's code (a comment such as "my pick") override every rule here. Flag the conflict instead of changing them.
 - When refreshing an existing page, audit first. List each problem with its fix, wait for the user's OK, then apply everything in one batch.
-- For a new page, build to these rules and finish with the review pass.
+- For a new page or full redesign, start with References and directions, then build to these rules and finish with the review pass.
+
+## References and directions
+
+The rest of this skill keeps a page from looking generic. This section gives it a look of its own. Use it for new pages and full redesigns. Skip it for small fixes, refreshes that keep the current look, and pages where a brand system or an approved design already sets the direction.
+
+### References
+
+- Start from two to four references. If the user hasn't given any, ask for them once, or offer to find some. If the user says to go ahead without them, name the real products, print pieces, or places the design will draw on.
+- Before designing, say in a sentence or two what makes each reference work: its layout, type, density, color, or pacing.
+- Take one or two qualities from each reference. Never copy a whole page, and never reuse its logo, images, or wording.
+- When a reference conflicts with a rule in this skill, flag the conflict and ask which one wins.
+
+### Directions
+
+- Show several directions before building the full page. Six is a good number for an important page, and three is enough for a small one.
+- Each direction uses the page's real content and shows only the top of the page or one key screen.
+- Directions differ in layout, type, and density as well as color. If two could pass for the same site with new colors, replace one.
+- Wait for the user's pick. If they like parts of several, make a second, smaller round that combines them.
+- Once they pick, write down the palette, typefaces, type sizes, spacing, and corner sizes, then build only from those.
+
+### Signature element
+
+- Give each page one memorable element drawn from its subject, such as an illustration, a real image, an unusual chart, or a useful interaction. Keep everything around it quiet.
+- For a working tool or dashboard, the memorable part can be how clearly it shows its main information. Don't add decoration to fill the role.
+- If the element could move to an unrelated page without anyone noticing, choose another.
 
 ## Fonts
 
@@ -21,7 +46,7 @@ Never use: Inter, Roboto, Arial, Instrument Serif, Fraunces, Playfair Display, G
 
 Claude artifacts can only load fonts from Google Fonts or from files shipped with the artifact. Outside artifacts, the same rules apply with more font choices.
 
-- In artifacts, default to the approved Google Fonts. Familjen Grotesk is the sans and the default for UI, at weights 400 and 600, with the stack `"Familjen Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`.
+- In artifacts, the approved Google Fonts below are the safe defaults for everyday tools and dashboards. For a page that needs its own look, choose type to suit the chosen direction, as long as it isn't on the banned list. Familjen Grotesk is the sans and the default for UI, at weights 400 and 600, with the stack `"Familjen Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`.
 - EB Garamond is the serif. It's an editorial and reading face, not for dense dashboards or tables.
 - IBM Plex Mono is the mono, only for real code or data. Never for labels, eyebrows, or metadata.
 - Switzer, Commit Mono, and Departure Mono are free but not on Google Fonts. Use them only where the user self-hosts the files. Commit Mono is on npm as `@fontsource/commit-mono`.
@@ -43,6 +68,7 @@ Without design direction from the user, never use:
 - Glassmorphism and dotted-grid canvases.
 - A large rounded icon tile above every heading, or emoji as icons.
 - Identical card grids, nested cards, colored bars down card edges or across card tops, thick colored left borders on panels.
+- Secondary labels and descriptions that repeat what the layout already shows.
 - A row of big-number stat tiles when the page has no real metrics.
 - Metadata strung together with middle dots.
 - Centering everything.
@@ -185,7 +211,7 @@ Only for pages with something a person drags, swipes, or flicks, such as a sheet
 
 ## Review pass
 
-Get a rough version working end to end, then treat it as a first draft. Render it, zoom in, use anything interactive the way the user would, and fix whatever looks worst. For a new page or a full refresh, have a fresh subagent that didn't build it critique it like a picky expert when one is available, then take another pass. Stop after two rounds. For a small edit, check only what changed, once. When you deliver, say what's still weak or what you couldn't check.
+Get a rough version working end to end, then treat it as a first draft. Render it and take screenshots at 360px, laptop width, and ultra-wide, in both themes. Compare them with the chosen direction and the references, zoom in, use anything interactive the way the user would, and fix whatever looks worst. For a new page or a full refresh, have a fresh subagent that didn't build it critique it like a picky expert when one is available, then take another pass. Do two rounds on a new page, then stop. If screenshots aren't possible, say so plainly. For a small edit, check only what changed, once. When you deliver, say what's still weak or what you couldn't check.
 
 If the user gives you a sketch, screenshot, or marked-up picture, check the page against it, and leave anything they didn't mark as it was.
 
@@ -201,3 +227,6 @@ Check the page against every section above and fix what fails. When refreshing a
 8. Motion uses transform and opacity, ease-out, under 200ms, with reduced-motion variants. Anything draggable moves on a spring with momentum and rubber-banding.
 9. Focus rings, hit targets, labels, and the empty, loading, and error states are all present.
 10. Choices the user marked as deliberate are untouched, and any conflicts are flagged.
+11. The finished page still matches the chosen direction, and its signature element comes from the subject.
+12. Nothing overflows or gets cut off at 360px.
+13. Every remaining label and description tells the reader something the layout doesn't.
