@@ -1,12 +1,37 @@
 # UI craft
 
-**Date:** 2026-11-23, updated 2026-11-29
+**Date:** 2026-11-23, updated 2026-12-28
 
 The rules I give Claude when it builds web pages, HTML artifacts, dashboards, and small sites for me. They exist so the work looks chosen by a person rather than generated: no stock AI styles, and a set of small, checkable craft details drawn from people who have written carefully about interfaces. Credits are at the end.
 
 To use it, paste it into a Claude project's instructions or knowledge, or install the [ui-craft skill](../skills/ui-craft), which carries the same rules. The skill folder also holds the [research rules with their sources](../skills/ui-craft/references/research-rules.md) and [before-and-after notes](../skills/ui-craft/examples/before-and-after.md) from refreshing real pages. Two habits make it work. Choices you mark in a page's code as deliberate (I use the comment "Joe's pick") override every rule here, and Claude should flag the conflict rather than change them. When refreshing an existing page, Claude audits first, lists each problem with its fix, and waits for an OK before applying them in one batch.
 
 Claude artifacts can only load fonts from Google Fonts or from files shipped with the artifact, which shapes the font rules below. Outside artifacts, the same rules apply with more font choices.
+
+## References and directions
+
+The rest of this guide keeps a page from looking generic. This section gives it a look of its own. Use it for new pages and full redesigns. Skip it for small fixes, refreshes that keep the current look, and pages where a brand system or an approved design already sets the direction.
+
+### References
+
+- Start from two to four references. If I haven't given any, ask for them once, or offer to find some. If I say to go ahead without them, name the real products, print pieces, or places the design will draw on.
+- Before designing, say in a sentence or two what makes each reference work: its layout, type, density, color, or pacing.
+- Take one or two qualities from each reference. Never copy a whole page, and never reuse its logo, images, or wording.
+- When a reference conflicts with a rule in this guide, flag the conflict and ask which one wins.
+
+### Directions
+
+- Show several directions before building the full page. Six is a good number for an important page, and three is enough for a small one.
+- Each direction uses the page's real content and shows only the top of the page or one key screen.
+- Directions differ in layout, type, and density as well as color. If two could pass for the same site with new colors, replace one.
+- Wait for my pick. If I like parts of several, make a second, smaller round that combines them.
+- Once I pick, write down the palette, typefaces, type sizes, spacing, and corner sizes, then build only from those.
+
+### Signature element
+
+- Give each page one memorable element drawn from its subject, such as an illustration, a real image, an unusual chart, or a useful interaction. Keep everything around it quiet.
+- For a working tool or dashboard, the memorable part can be how clearly it shows its main information. Don't add decoration to fill the role.
+- If the element could move to an unrelated page without anyone noticing, choose another.
 
 ## Fonts
 
@@ -16,7 +41,7 @@ Inter, Roboto, Arial, Instrument Serif, Fraunces, Playfair Display, Geist, Space
 
 ### Approved for Claude artifacts
 
-Claude artifacts can only load fonts from Google Fonts or from files shipped with the artifact. These Google Fonts are the defaults:
+Claude artifacts can only load fonts from Google Fonts or from files shipped with the artifact. These Google Fonts are the safe defaults for everyday tools and dashboards. For a page that needs its own look, choose type to suit the chosen direction, as long as it isn't on the banned list:
 
 - Familjen Grotesk for sans, the default for UI. Use weights 400 and 600, with the stack `"Familjen Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`.
 - EB Garamond for serif. It's an editorial and reading face, not for dense dashboards or tables.
@@ -55,6 +80,7 @@ Without design direction, never use:
 - Glassmorphism and dotted-grid canvases
 - A large rounded icon tile above every heading, or emoji as icons
 - Identical card grids, nested cards, colored bars down card edges or across card tops, thick colored left borders on panels
+- Secondary labels and descriptions that repeat what the layout already shows
 - A row of big-number stat tiles when the page has no real metrics
 - Metadata strung together with middle dots
 - Centering everything
@@ -198,7 +224,9 @@ Only for pages with something a person drags, swipes, or flicks, such as a sheet
 
 ## Review pass
 
-Before delivering any page, check it against every section above and fix what fails. A quick checklist:
+Before delivering any page, look at it as well as checking the code. Take screenshots at 360px, laptop width, and ultra-wide, in both themes. Compare them with the chosen direction and the references, fix the biggest problem first, and take new screenshots. Do at least two rounds on a new page. If screenshots aren't possible, say so plainly.
+
+Then check the page against every section above and fix what fails. A quick checklist:
 
 1. No banned fonts. Fonts load from Google Fonts or shipped files.
 2. No banned stock styles, especially cream backgrounds, mono labels, numbered labels, pills, and italic accent words.
@@ -210,9 +238,15 @@ Before delivering any page, check it against every section above and fix what fa
 8. Motion uses transform and opacity, ease-out, under 200ms, with reduced-motion variants. Anything draggable moves on a spring with momentum and rubber-banding.
 9. Focus rings, hit targets, labels, and the empty, loading, and error states are all present.
 10. Choices the owner marked as deliberate are untouched, and any conflicts are flagged.
+11. The finished page still matches the chosen direction, and its signature element comes from the subject.
+12. Nothing overflows or gets cut off at 360px.
+13. Every remaining label and description tells the reader something the layout doesn't.
 
 ## Credits
 
+- [Anthropic's frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design), for the signature element and the screenshot critique
+- [Nate Parrott's interview with Peter Yang](https://www.youtube.com/watch?v=604T-74s3KE), for starting from references and asking for many directions
+- [daily.dev's design skill test](https://daily.dev/blog/how-to-make-website-not-look-ai-generated/), for cutting unneeded labels
 - [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines) and the full [AGENTS.md](https://github.com/vercel-labs/web-interface-guidelines/blob/main/AGENTS.md)
 - [Rauno Freiberg's interface guidelines](https://interfaces.rauno.me/)
 - [Jakub Krehel, make-interfaces-feel-better](https://skills.sh/jakubkrehel/make-interfaces-feel-better/make-interfaces-feel-better)
