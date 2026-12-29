@@ -1,8 +1,9 @@
 # Scraper
 
 Refreshes `data/standings.json`, `data/results/stage-N.json`, and
-`data/meta.json` once a day (three times during the race — see
-`../../../.github/workflows/tdf-2026-scrape.yml` at the repo root). Never
+`data/meta.json`. It ran three times a day during the race and now runs
+only by hand (see `../../../.github/workflows/tdf-2026-scrape.yml` at the
+repo root). Never
 destructive: a section only gets overwritten if the new scrape validates
 against the contract; otherwise the prior good file stays in place and
 `meta.json` records the failure.

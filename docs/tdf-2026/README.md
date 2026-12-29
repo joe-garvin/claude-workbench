@@ -9,7 +9,7 @@ This lives under this repo's `docs/` folder (Pages source), alongside the rest o
 ## How it works
 
 - Plain HTML/CSS/JS, no build step, no framework. Pages fetch shared JSON snapshots in `data/` at load time.
-- A Python scraper (`scraper/`) runs on a GitHub Actions cron three times a day during the race (`.github/workflows/tdf-2026-scrape.yml`, repo root), writing fresh JSON into `data/` and committing it back to `main`.
+- A Python scraper (`scraper/`) ran on a GitHub Actions schedule three times a day during the race and now runs only by hand (`.github/workflows/tdf-2026-scrape.yml`, repo root), writing fresh JSON into `data/` and committing it back to `main`.
 - The front end never goes blank: a failed or partial scrape leaves the last good snapshot in place, and `assets/js/common.js` shows a stale-data banner client-side if `data/meta.json` is more than 26 hours old.
 
 ## Local development
@@ -29,4 +29,4 @@ See `data/` for the JSON data contract, `scraper/` for the scraper and its READM
 
 ## Data refresh
 
-The scraper runs automatically on a cron schedule (see `.github/workflows/tdf-2026-scrape.yml` at the repo root — cron paths in GitHub Actions are always relative to the repo root, not this folder) and can also be triggered manually from the Actions tab (`workflow_dispatch`). As an exception to this repo's usual "no direct pushes to main" convention, that workflow commits straight to `main` since GitHub Pages only publishes from `main` — see the workflow file for the full reasoning.
+The race is over, so the scraper no longer runs on a schedule. It can still be run by hand from the Actions tab (`.github/workflows/tdf-2026-scrape.yml` at the repo root). Don't run it once letour.fr has moved on to the 2027 race: the site reuses the same addresses each year, so 2027 results could overwrite this page. As an exception to this repo's usual "no direct pushes to main" convention, that workflow commits straight to `main` since GitHub Pages only publishes from `main` — see the workflow file for the full reasoning.
