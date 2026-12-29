@@ -33,8 +33,6 @@ TEMPLATE = """<!DOCTYPE html>
 <header class="site-header" id="site-header"></header>
 
 <main class="site-main">
-  <div class="stale-banner" id="stale-banner" role="status"></div>
-
   <div class="stage-header" id="stage-header">
     <p class="stage-header__eyebrow">Loading stage {n}…</p>
   </div>
@@ -85,7 +83,7 @@ TEMPLATE = """<!DOCTYPE html>
 </main>
 
 <footer class="site-footer">
-  <p>Data from letour.fr, refreshed automatically. Not an official Tour de France product.</p>
+  <p>Data from letour.fr, final as of the end of the race. Not an official Tour de France product.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>

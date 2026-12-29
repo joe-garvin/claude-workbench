@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tour de France 2026 tracker</title>
-<meta name="description" content="A daily-updated dashboard for the 2026 Tour de France — standings, stage results, and watch times.">
+<meta name="description" content="A dashboard for the 2026 Tour de France — standings, stage results, and watch times.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,14 +15,12 @@
 <header class="site-header" id="site-header"></header>
 
 <main class="site-main">
-  <div class="stale-banner" id="stale-banner" role="status"></div>
-
   <h1 class="visually-hidden">Tour de France 2026 — dashboard</h1>
 
   <div class="status-strip" id="status-strip"></div>
 
   <section aria-labelledby="hero-title">
-    <h2 id="hero-title" class="section-title">Today's stage</h2>
+    <h2 id="hero-title" class="section-title">Final stage</h2>
     <div class="card hero-card" id="hero-card">
       <p class="muted">Loading…</p>
     </div>
@@ -61,7 +59,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Data from letour.fr, refreshed automatically. Not an official Tour de France product.</p>
+  <p>Data from letour.fr, final as of the end of the race. Not an official Tour de France product.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>

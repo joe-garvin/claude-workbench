@@ -1,8 +1,6 @@
 // Shared front-end logic: data fetching, cache-busting, header/nav,
-// local-timezone timestamp rendering, client-side staleness banner,
-// and graceful handling of missing per-stage result files.
-
-const STALE_HOURS = 26;
+// local-timezone timestamp rendering, and graceful handling of missing
+// per-stage result files.
 
 const STAGE_TYPE_LABELS = {
   flat: 'Flat',
@@ -108,15 +106,6 @@ export async function fetchJsonOrNull(url, options) {
   }
 }
 
-export function isStale(meta) {
-  if (!meta) return true;
-  if (meta.scrape_status && meta.scrape_status !== 'ok') return true;
-  const updated = new Date(meta.last_updated);
-  if (Number.isNaN(updated.getTime())) return true;
-  const ageHours = (Date.now() - updated.getTime()) / (1000 * 60 * 60);
-  return ageHours > STALE_HOURS;
-}
-
 function formatLocal(isoString) {
   const d = new Date(isoString);
   if (Number.isNaN(d.getTime())) return { local: '—', paris: '—' };
@@ -174,19 +163,6 @@ function renderUpdatedLine(container, meta) {
   const { local, paris } = formatLocal(meta.last_updated);
   container.textContent = `Last updated ${local}`;
   container.title = `${paris} Europe/Paris time`;
-}
-
-function renderStaleBanner(container, meta) {
-  if (!container) return;
-  if (isStale(meta)) {
-    const reason = meta && meta.scrape_status !== 'ok'
-      ? `the last scrape reported "${meta.scrape_status}"`
-      : 'the last successful update was more than 26 hours ago';
-    container.textContent = `Showing the last known good data — ${reason}. This page will refresh automatically once a fresh scrape lands.`;
-    container.classList.add('is-visible');
-  } else {
-    container.classList.remove('is-visible');
-  }
 }
 
 const NAV_ITEMS = [
@@ -261,7 +237,7 @@ function renderHeader(container, { rootPath, active }) {
 
 /**
  * Shared page bootstrap: renders the header/nav, loads meta.json,
- * renders the updated timestamp + stale banner, and returns
+ * renders the updated timestamp, and returns
  * { meta, dataRoot } for the page-specific renderer to use.
  *
  * @param {Object} opts
@@ -272,7 +248,6 @@ export async function initCommon({ rootPath, active }) {
   const headerEl = document.getElementById('site-header');
   renderHeader(headerEl, { rootPath, active });
 
-  const staleBannerEl = document.getElementById('stale-banner');
   const updatedEls = document.querySelectorAll('[data-updated-line]');
 
   let meta = null;
@@ -283,7 +258,6 @@ export async function initCommon({ rootPath, active }) {
   }
 
   updatedEls.forEach((el) => renderUpdatedLine(el, meta));
-  renderStaleBanner(staleBannerEl, meta);
 
   return { meta, dataRoot: rootPath };
 }
