@@ -38,7 +38,6 @@
   --type-ttt: #2a9d99;
 
   --color-stale: #b5432f;
-  --color-stale-bg: #fbe9e4;
 
   /* Radii — Notion's friendly rounding */
   --radius-xs: 4px;
@@ -230,21 +229,9 @@ a:hover { text-decoration: underline; }
   font-size: 0.85rem;
 }
 
-/* ---------- Updated line + stale banner ---------- */
+/* ---------- Updated line ---------- */
 
 .updated-line { font-size: 0.85rem; color: var(--ink-faint); margin-top: var(--space-5); }
-
-.stale-banner {
-  display: none;
-  background: var(--color-stale-bg);
-  color: var(--color-stale);
-  border: 1px solid var(--color-stale);
-  border-radius: var(--radius-md);
-  padding: var(--space-3) var(--space-4);
-  margin-bottom: var(--space-5);
-  font-size: 0.9rem;
-}
-.stale-banner.is-visible { display: block; }
 
 /* ---------- Cards ---------- */
 

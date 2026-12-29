@@ -10,7 +10,7 @@ This lives under this repo's `docs/` folder (Pages source), alongside the rest o
 
 - Plain HTML/CSS/JS, no build step, no framework. Pages fetch shared JSON snapshots in `data/` at load time.
 - A Python scraper (`scraper/`) ran on a GitHub Actions schedule three times a day during the race and now runs only by hand (`.github/workflows/tdf-2026-scrape.yml`, repo root), writing fresh JSON into `data/` and committing it back to `main`.
-- The front end never goes blank: a failed or partial scrape leaves the last good snapshot in place, and `assets/js/common.js` shows a stale-data banner client-side if `data/meta.json` is more than 26 hours old.
+- The front end never goes blank: a failed or partial scrape leaves the last good snapshot in place. The banner that warned about old data was removed after the race, because the data is final.
 
 ## Local development
 
