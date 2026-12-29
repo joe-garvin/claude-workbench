@@ -2,17 +2,14 @@
 # scoped exception to this repo's CLAUDE.md convention of working on
 # claude/ branches and not pushing to main directly. That convention is
 # about human/Claude-session edits; GitHub Pages only publishes from
-# main/docs, so an unattended daily data refresh has to land there to be
-# useful at all. Scope stays narrow: this workflow only ever touches
-# docs/tdf-2026/data/.
+# main/docs, so a data refresh has to land there to be useful at all.
+# Scope stays narrow: this workflow only ever touches docs/tdf-2026/data/.
 name: Scrape Tour de France 2026 tracker data
 
+# Manual runs only. The July schedule was removed after the 2026 race,
+# because cron has no year and letour.fr reuses the same addresses each
+# year, so a run in July 2027 could write 2027 results over this page.
 on:
-  schedule:
-    # Times are UTC. 2026-07 is CEST (UTC+2) throughout the race.
-    - cron: "30 6 * 7 *"   # 08:30 CEST — morning refresh of watch times
-    - cron: "30 18 * 7 *"  # 20:30 CEST — primary post-stage run
-    - cron: "30 20 * 7 *"  # 22:30 CEST — insurance run for a late/dropped primary run
   workflow_dispatch: {}
 
 concurrency:
